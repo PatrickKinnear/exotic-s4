@@ -35,3 +35,16 @@ Lean invocation, never `lake exe cache get` in a worktree) and the worktree reci
 5. Report back (under 200 words): findings fixed, findings contested and why, anything needing a
    human decision, and whether the same issue probably affects other batch PRs (name the issue
    pattern so the coordinator can fix it across the batch).
+
+## House rules learned from reviews
+
+- No `def`/`abbrev`/data `instance` with body `sorry`: give a real body, state an existence theorem
+  with the characterizing property, or remove it and name the missing carrier in the docstring.
+- No axiomatised stand-in classes for objects that do not exist at the pins: if a headline is not
+  statable against real carriers, list it as not statable in the docstring and state nothing in
+  its place.
+- Every code-font name the README presents as this roadmap's own must be declared in
+  `Suggested.lean`.
+- `Suggested.lean` begins `import Mathlib` (or `public import Mathlib`), then Tau Ceti modules.
+- No supplier cycles: a roadmap never cites as supplier one that consumes it (check supplier
+  tables as well as `### From` headings). Do not cite stalled unmerged roadmaps (e.g. SurfaceTopology).
