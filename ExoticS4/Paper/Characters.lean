@@ -3,6 +3,7 @@ import ExoticS4.Paper.Characters.DoubleTwist
 import ExoticS4.Paper.Characters.DoubleTwistGenericRepresentation
 import ExoticS4.Paper.Characters.TwoPrimeCharacters
 import ExoticS4.Paper.Characters.JointTorsionPoints
+import ExoticS4.Paper.Characters.PeriodicReduction
 import ExoticS4.Paper.Characters.Matching
 import ExoticS4.Paper.Characters.MarkingTestFields
 import ExoticS4.Paper.Characters.External
@@ -45,6 +46,8 @@ import ExoticS4.Paper.Characters.Galois
 * `ExoticS4.Paper.Characters.JointTorsionPoints`: two fixed knot representations with
   transcendental word traces meeting a joint open can be replaced by ground-field
   representations meeting that open with their two words of distinct prime orders.
+* `ExoticS4.Paper.Characters.PeriodicReduction`: the two periodic points admit common
+  finite-field reduction preserving the word periods and prescribed integral tests.
 
 The numerical certificate of Proposition 3.2 is in `ExoticS4.Certificate.Main`.
 -/

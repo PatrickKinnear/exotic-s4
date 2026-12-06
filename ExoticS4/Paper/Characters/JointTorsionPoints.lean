@@ -40,7 +40,9 @@ end PeripheralRepresentation
 
 variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
-private theorem eval_four_map {A B : Type*} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
+/-- Scalar extension commutes with a four-coordinate peripheral polynomial test. -/
+theorem eval_four_map {k : Type*} [CommRing k]
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
     (φ : A →ₐ[k] B) (a b c d : A) (P : MvPolynomial (Fin 4) k) :
     φ (MvPolynomial.aeval ![a, b, c, d] P) = MvPolynomial.aeval ![φ a, φ b, φ c, φ d] P := by
   rw [MvPolynomial.comp_aeval_apply]
