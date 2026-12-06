@@ -45,6 +45,7 @@ import ExoticS4.Lib.Annular.MeridionalCut
 import ExoticS4.Lib.Annular.MeridionalLevels
 import ExoticS4.Lib.Annular.MeridionalRefinement
 import ExoticS4.Lib.Annular.MovingWireReduction
+import ExoticS4.Lib.Annular.MovingWireResidueCut
 import ExoticS4.Lib.Annular.Normalization
 import ExoticS4.Lib.Annular.OrientedCore
 import ExoticS4.Lib.Annular.PerfectLabelTStructure
@@ -443,6 +444,7 @@ import ExoticS4.Lib.Gluing.OmittedDiskSigns
 import ExoticS4.Lib.Gluing.PositiveBank
 import ExoticS4.Lib.Gluing.RedReconnection
 import ExoticS4.Lib.Gluing.RelativeLift
+import ExoticS4.Lib.Gluing.SignedDiskReduction
 import ExoticS4.Lib.Gluing.SignedLayerSupport
 import ExoticS4.Lib.Gluing.SupportedReconnection
 import ExoticS4.Lib.Gluing.Sweep
@@ -866,11 +868,13 @@ import ExoticS4.Lib.Movie.LinkStability
 import ExoticS4.Lib.Movie.LinkTwist
 import ExoticS4.Lib.Movie.LocalFactors
 import ExoticS4.Lib.Movie.LocalGraphPasting
+import ExoticS4.Lib.Movie.MM11CriticalHeights
 import ExoticS4.Lib.Movie.MM6GeometricIncidence
 import ExoticS4.Lib.Movie.MM6GroupedReference
 import ExoticS4.Lib.Movie.MM6HeightExclusion
 import ExoticS4.Lib.Movie.MM6PassageRegression
 import ExoticS4.Lib.Movie.MM7BoundaryComparison
+import ExoticS4.Lib.Movie.MM7CriticalHeights
 import ExoticS4.Lib.Movie.MM7Endpoints
 import ExoticS4.Lib.Movie.MM7LocalClips
 import ExoticS4.Lib.Movie.MM7ProductCylinder
@@ -887,11 +891,14 @@ import ExoticS4.Lib.Movie.MM9Endpoints
 import ExoticS4.Lib.Movie.MM9HeightExclusion
 import ExoticS4.Lib.Movie.MarkedBoundaryMate
 import ExoticS4.Lib.Movie.MarkedPasting
+import ExoticS4.Lib.Movie.MorseCollisionHeights
+import ExoticS4.Lib.Movie.MorseCollisionMinors
 import ExoticS4.Lib.Movie.MorseGraphPlacement
 import ExoticS4.Lib.Movie.MorseGraphReading
 import ExoticS4.Lib.Movie.MorseMatching
 import ExoticS4.Lib.Movie.MorseModel
 import ExoticS4.Lib.Movie.MorseModelEndpoints
+import ExoticS4.Lib.Movie.MorsePassageHeights
 import ExoticS4.Lib.Movie.MorsePlacedCore
 import ExoticS4.Lib.Movie.MorseRealization
 import ExoticS4.Lib.Movie.MorseSlabs
@@ -1113,6 +1120,7 @@ import ExoticS4.Paper.Characters
 import ExoticS4.Paper.Characters.Companion
 import ExoticS4.Paper.Characters.CompanionMatching
 import ExoticS4.Paper.Characters.CompanionSignGluing
+import ExoticS4.Paper.Characters.CycleFaceOpen
 import ExoticS4.Paper.Characters.CyclotomicDisjoint
 import ExoticS4.Paper.Characters.CyclotomicReduction
 import ExoticS4.Paper.Characters.CyclotomicTrace
@@ -1137,6 +1145,7 @@ import ExoticS4.Paper.Characters.GenericOpen
 import ExoticS4.Paper.Characters.GoodPrime
 import ExoticS4.Paper.Characters.GoodReduction
 import ExoticS4.Paper.Characters.JointTorsionPoints
+import ExoticS4.Paper.Characters.KnotBarSign
 import ExoticS4.Paper.Characters.Longitude
 import ExoticS4.Paper.Characters.Marking
 import ExoticS4.Paper.Characters.MarkingTestFields
@@ -1208,6 +1217,7 @@ import ExoticS4.Paper.Handles.CuffMarking
 import ExoticS4.Paper.Handles.JetTelescope
 import ExoticS4.Paper.Handles.MarkedDisk
 import ExoticS4.Paper.Handles.MatchedArcs
+import ExoticS4.Paper.Handles.MatchedCableScalars
 import ExoticS4.Paper.Handles.Pages
 import ExoticS4.Paper.Handles.ProjectiveCuffDensity
 import ExoticS4.Paper.Handles.RadialCuffSplitting
@@ -1347,6 +1357,9 @@ import ExoticS4.Paper.Manifold.ProductBarPuncture
 import ExoticS4.Paper.Manifold.ProductBarSelf
 import ExoticS4.Paper.Manifold.ProductBarSmoothRadius
 import ExoticS4.Paper.Manifold.ProductBarTorus
+import ExoticS4.Paper.Manifold.SatelliteAnnulusComparison
+import ExoticS4.Paper.Manifold.SatelliteAnnulusCorner
+import ExoticS4.Paper.Manifold.SatelliteBandDisk
 import ExoticS4.Paper.Manifold.SatelliteBarGroups
 import ExoticS4.Paper.Manifold.SatelliteCompanion
 import ExoticS4.Paper.Manifold.SatelliteCompanionExterior
