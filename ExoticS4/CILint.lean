@@ -314,6 +314,7 @@ import ExoticS4.Lib.Homological.DGCat.BarFaces
 import ExoticS4.Lib.Homological.DGCat.BarFiltration
 import ExoticS4.Lib.Homological.DGCat.BarHigher
 import ExoticS4.Lib.Homological.DGCat.BarLength
+import ExoticS4.Lib.Homological.DGCat.BarLengthPage
 import ExoticS4.Lib.Homological.DGCat.BarMap
 import ExoticS4.Lib.Homological.DGCat.BarMapCoherent
 import ExoticS4.Lib.Homological.DGCat.BarMapRight
