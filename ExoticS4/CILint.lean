@@ -60,6 +60,8 @@ import ExoticS4.Lib.Annular.MeridionalCut
 import ExoticS4.Lib.Annular.MeridionalLevels
 import ExoticS4.Lib.Annular.MeridionalRefinement
 import ExoticS4.Lib.Annular.MeridionalSlabs
+import ExoticS4.Lib.Annular.MeridionalSubdivision
+import ExoticS4.Lib.Annular.MeridionalWordPlacement
 import ExoticS4.Lib.Annular.MovingWireReduction
 import ExoticS4.Lib.Annular.MovingWireResidueCut
 import ExoticS4.Lib.Annular.Normalization
@@ -750,6 +752,7 @@ import ExoticS4.Lib.Lasagna.Filling
 import ExoticS4.Lib.Lasagna.Khovanov
 import ExoticS4.Lib.Lasagna.Map
 import ExoticS4.Lib.Lasagna.Module
+import ExoticS4.Lib.Lasagna.Puncture
 import ExoticS4.Lib.Lasagna.Reindex
 import ExoticS4.Lib.Lasagna.Scalar
 import ExoticS4.Lib.Lasagna.SignedInputs
@@ -1500,6 +1503,7 @@ import ExoticS4.Paper.Manifold.Twist
 import ExoticS4.Paper.Manifold.UnknotBarMarking
 import ExoticS4.Paper.MarkedMeridionalCut
 import ExoticS4.Paper.MatchedPin
+import ExoticS4.Paper.MeridionalBendCalibration
 import ExoticS4.Paper.MeridionalCharge
 import ExoticS4.Paper.NeutralSewing.AppendedHom
 import ExoticS4.Paper.NeutralSewing.InterfaceCharge
@@ -1508,6 +1512,7 @@ import ExoticS4.Paper.NeutralSewing.RootProjectors
 import ExoticS4.Paper.NeutralSewing.SlotBarRegression
 import ExoticS4.Paper.NeutralSewing.SlotCharge
 import ExoticS4.Paper.NeutralSewing.SweepPlacement
+import ExoticS4.Paper.OneCoreNormalization
 import ExoticS4.Paper.Page
 import ExoticS4.Paper.PageEstimate.Braid
 import ExoticS4.Paper.PageEstimate.CapCoend
