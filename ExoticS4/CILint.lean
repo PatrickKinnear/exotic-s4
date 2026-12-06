@@ -1547,6 +1547,7 @@ import ExoticS4.Paper.Manifold.ProductBarThetaBand
 import ExoticS4.Paper.Manifold.ProductBarThetaBridge
 import ExoticS4.Paper.Manifold.ProductBarThetaWord
 import ExoticS4.Paper.Manifold.ProductBarTorus
+import ExoticS4.Paper.Manifold.RoundedProductBarAttachment
 import ExoticS4.Paper.Manifold.SatelliteAnnulusComparison
 import ExoticS4.Paper.Manifold.SatelliteAnnulusCorner
 import ExoticS4.Paper.Manifold.SatelliteBandDisk
