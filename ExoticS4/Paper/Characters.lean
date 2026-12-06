@@ -4,6 +4,7 @@ import ExoticS4.Paper.Characters.DoubleTwistGenericRepresentation
 import ExoticS4.Paper.Characters.TwoPrimeCharacters
 import ExoticS4.Paper.Characters.JointTorsionPoints
 import ExoticS4.Paper.Characters.PeriodicReduction
+import ExoticS4.Paper.Characters.PeriodicDegreeReduction
 import ExoticS4.Paper.Characters.Matching
 import ExoticS4.Paper.Characters.MarkingTestFields
 import ExoticS4.Paper.Characters.External
@@ -48,6 +49,8 @@ import ExoticS4.Paper.Characters.Galois
   representations meeting that open with their two words of distinct prime orders.
 * `ExoticS4.Paper.Characters.PeriodicReduction`: the two periodic points admit common
   finite-field reduction preserving the word periods and prescribed integral tests.
+  `PeriodicDegreeReduction` includes the integral test for degree 36 over the algebraic
+  closure of the residue field.
 
 The numerical certificate of Proposition 3.2 is in `ExoticS4.Certificate.Main`.
 -/

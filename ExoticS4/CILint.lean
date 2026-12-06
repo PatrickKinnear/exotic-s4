@@ -1086,6 +1086,7 @@ import ExoticS4.Paper.Characters.MarkingTestFields
 import ExoticS4.Paper.Characters.MatchedCoordinateRing
 import ExoticS4.Paper.Characters.MatchedPoint
 import ExoticS4.Paper.Characters.Matching
+import ExoticS4.Paper.Characters.PeriodicDegreeReduction
 import ExoticS4.Paper.Characters.PeriodicReduction
 import ExoticS4.Paper.Characters.PeripheralSpecialization
 import ExoticS4.Paper.Characters.PinPoint
