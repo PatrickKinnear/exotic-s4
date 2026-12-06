@@ -1446,6 +1446,7 @@ import ExoticS4.Paper.Manifold.PantsDegree
 import ExoticS4.Paper.Manifold.PantsShear
 import ExoticS4.Paper.Manifold.PathGroup
 import ExoticS4.Paper.Manifold.PathSquare
+import ExoticS4.Paper.Manifold.PolygonAttachedExterior
 import ExoticS4.Paper.Manifold.PolygonCap
 import ExoticS4.Paper.Manifold.PolygonCapClosure
 import ExoticS4.Paper.Manifold.PolygonCircuits
