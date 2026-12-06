@@ -30,6 +30,7 @@ import ExoticS4.Lib.Annular.PlanarStack
 import ExoticS4.Lib.Annular.PortPotential
 import ExoticS4.Lib.Annular.RadialBoundary
 import ExoticS4.Lib.Annular.RadialClosure
+import ExoticS4.Lib.Annular.RadialClosureDG
 import ExoticS4.Lib.Annular.RadialWire
 import ExoticS4.Lib.Annular.RationalTensor
 import ExoticS4.Lib.Annular.RealizationProjection
@@ -163,6 +164,7 @@ import ExoticS4.Lib.Gl2.Tangle.ClosedStates
 import ExoticS4.Lib.Gl2.Tangle.CommonBraidHom
 import ExoticS4.Lib.Gl2.Tangle.Crossing
 import ExoticS4.Lib.Gl2.Tangle.Cx
+import ExoticS4.Lib.Gl2.Tangle.CxAdjunction
 import ExoticS4.Lib.Gl2.Tangle.CxCancel
 import ExoticS4.Lib.Gl2.Tangle.CxCancelEntries
 import ExoticS4.Lib.Gl2.Tangle.CxCone
@@ -354,6 +356,7 @@ import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoFoams
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoMaps
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoParallel
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoRelations
+import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoStrictness
 import ExoticS4.Lib.Gl2.Tangle.Relations
 import ExoticS4.Lib.Gl2.Tangle.Shift
 import ExoticS4.Lib.Gl2.Tangle.Small
