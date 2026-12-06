@@ -39,6 +39,7 @@ import ExoticS4.Lib.Annular.RelativeChains
 import ExoticS4.Lib.Annular.SubstitutionLevels
 import ExoticS4.Lib.Annular.TraceSpecialization
 import ExoticS4.Lib.Annular.UnreducedChains
+import ExoticS4.Lib.Annular.WireAssembly
 import ExoticS4.Lib.Annular.WirePoint
 import ExoticS4.Lib.ArcGroup.Basic
 import ExoticS4.Lib.ArcGroup.Cobracket
@@ -735,6 +736,8 @@ import ExoticS4.Lib.Movie.FlagMixedBoundaryJets
 import ExoticS4.Lib.Movie.FlagMixedBranch
 import ExoticS4.Lib.Movie.FlagMixedGraphDensity
 import ExoticS4.Lib.Movie.FlagMixedGraphMotion
+import ExoticS4.Lib.Movie.FlagMorseSheet
+import ExoticS4.Lib.Movie.FlagMorseSheetCollision
 import ExoticS4.Lib.Movie.FlagMultijetPerturbation
 import ExoticS4.Lib.Movie.FlagPolynomialJets
 import ExoticS4.Lib.Movie.FlagPolynomialTransversality
