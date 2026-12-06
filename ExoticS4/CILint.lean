@@ -1136,6 +1136,7 @@ import ExoticS4.Paper.Characters.ActiveLinkFamily
 import ExoticS4.Paper.Characters.BombieriTwists
 import ExoticS4.Paper.Characters.Companion
 import ExoticS4.Paper.Characters.CompanionMatching
+import ExoticS4.Paper.Characters.CompanionPinActivity
 import ExoticS4.Paper.Characters.CompanionSignGluing
 import ExoticS4.Paper.Characters.CycleFaceOpen
 import ExoticS4.Paper.Characters.CyclotomicDisjoint
@@ -1204,6 +1205,7 @@ import ExoticS4.Paper.Characters.Recovery
 import ExoticS4.Paper.Characters.ReducedPoint
 import ExoticS4.Paper.Characters.RuledDifferential
 import ExoticS4.Paper.Characters.SL2TraceFiniteness
+import ExoticS4.Paper.Characters.SatellitePinActivity
 import ExoticS4.Paper.Characters.SatellitePoint
 import ExoticS4.Paper.Characters.SatelliteRealization
 import ExoticS4.Paper.Characters.TorsionFiber
