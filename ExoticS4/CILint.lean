@@ -393,6 +393,7 @@ import ExoticS4.Lib.Movie.BallContracts
 import ExoticS4.Lib.Movie.BoundaryComparison
 import ExoticS4.Lib.Movie.CarrierTransport
 import ExoticS4.Lib.Movie.ClosedSurface
+import ExoticS4.Lib.Movie.CollaredPasting
 import ExoticS4.Lib.Movie.CommonSurface
 import ExoticS4.Lib.Movie.CommonSurfaceModel
 import ExoticS4.Lib.Movie.ComponentTwist
