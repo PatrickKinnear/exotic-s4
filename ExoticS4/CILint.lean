@@ -851,6 +851,7 @@ import ExoticS4.Lib.Movie.BallReadings
 import ExoticS4.Lib.Movie.BoundaryComparison
 import ExoticS4.Lib.Movie.BoundaryKernel
 import ExoticS4.Lib.Movie.BoundaryOrientationComparison
+import ExoticS4.Lib.Movie.BranchCollisionLimits
 import ExoticS4.Lib.Movie.BranchFiberBound
 import ExoticS4.Lib.Movie.CarrierTransport
 import ExoticS4.Lib.Movie.ClosedSurface
