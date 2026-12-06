@@ -454,6 +454,7 @@ import ExoticS4.Lib.Homological.DGCat.ChangeOfRings
 import ExoticS4.Lib.Homological.DGCat.CofiberMap
 import ExoticS4.Lib.Homological.DGCat.CohomologyBar
 import ExoticS4.Lib.Homological.DGCat.CommonDiagonal
+import ExoticS4.Lib.Homological.DGCat.CommonResidual
 import ExoticS4.Lib.Homological.DGCat.ConeComparison
 import ExoticS4.Lib.Homological.DGCat.ConeComposition
 import ExoticS4.Lib.Homological.DGCat.DerivedChangeOfRings
@@ -483,6 +484,7 @@ import ExoticS4.Lib.Homological.DGCat.StrictRelativeBound
 import ExoticS4.Lib.Homological.DGCat.TensorLeftCone
 import ExoticS4.Lib.Homological.DGCat.Yoneda
 import ExoticS4.Lib.Homological.DeformationRetract
+import ExoticS4.Lib.Homological.DirectedComplex
 import ExoticS4.Lib.Homological.FieldFormality
 import ExoticS4.Lib.Homological.Filtration
 import ExoticS4.Lib.Homological.GComplex
