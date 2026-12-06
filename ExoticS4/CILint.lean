@@ -1050,7 +1050,10 @@ import ExoticS4.Paper.Characters.DetectionPrimes
 import ExoticS4.Paper.Characters.DoubleTwist
 import ExoticS4.Paper.Characters.DoubleTwistCurve
 import ExoticS4.Paper.Characters.DoubleTwistDiscriminant
+import ExoticS4.Paper.Characters.DoubleTwistGeneric
+import ExoticS4.Paper.Characters.DoubleTwistGenericRepresentation
 import ExoticS4.Paper.Characters.DoubleTwistRationalPoint
+import ExoticS4.Paper.Characters.DoubleTwistSpecialization
 import ExoticS4.Paper.Characters.External
 import ExoticS4.Paper.Characters.ExternalPoles
 import ExoticS4.Paper.Characters.FiniteExternal
@@ -1061,12 +1064,14 @@ import ExoticS4.Paper.Characters.Generic
 import ExoticS4.Paper.Characters.GenericOpen
 import ExoticS4.Paper.Characters.GoodPrime
 import ExoticS4.Paper.Characters.GoodReduction
+import ExoticS4.Paper.Characters.JointTorsionPoints
 import ExoticS4.Paper.Characters.Longitude
 import ExoticS4.Paper.Characters.Marking
 import ExoticS4.Paper.Characters.MarkingTestFields
 import ExoticS4.Paper.Characters.MatchedCoordinateRing
 import ExoticS4.Paper.Characters.MatchedPoint
 import ExoticS4.Paper.Characters.Matching
+import ExoticS4.Paper.Characters.PeripheralSpecialization
 import ExoticS4.Paper.Characters.PinPoint
 import ExoticS4.Paper.Characters.PrimePairFamily
 import ExoticS4.Paper.Characters.QuadraticBranch
@@ -1078,6 +1083,8 @@ import ExoticS4.Paper.Characters.SatelliteRealization
 import ExoticS4.Paper.Characters.TorsionFiber
 import ExoticS4.Paper.Characters.Trace
 import ExoticS4.Paper.Characters.TranscendentalDegree
+import ExoticS4.Paper.Characters.TwoPrimeCharacters
+import ExoticS4.Paper.Characters.VaryingPrimes
 import ExoticS4.Paper.Construction
 import ExoticS4.Paper.Detection
 import ExoticS4.Paper.DetectionComparison

@@ -1,5 +1,8 @@
 import ExoticS4.Paper.Characters.Trace
 import ExoticS4.Paper.Characters.DoubleTwist
+import ExoticS4.Paper.Characters.DoubleTwistGenericRepresentation
+import ExoticS4.Paper.Characters.TwoPrimeCharacters
+import ExoticS4.Paper.Characters.JointTorsionPoints
 import ExoticS4.Paper.Characters.Matching
 import ExoticS4.Paper.Characters.MarkingTestFields
 import ExoticS4.Paper.Characters.External
@@ -34,6 +37,14 @@ import ExoticS4.Paper.Characters.Galois
   knot, sign recovery from squared traces, and the density argument.
 * `ExoticS4.Paper.Characters.DoubleTwistCurve`: constancy of rational families for both signs,
   from the squarefree discriminant and the positive genus of the double cover.
+* `ExoticS4.Paper.Characters.DoubleTwistGenericRepresentation`: representations at a
+  transcendental word trace, with nonzero longitude parameter for each nonzero power.
+* `ExoticS4.Paper.Characters.PeripheralSpecialization`: peripheral trace coordinates for
+  two distinct, arbitrarily large prime twists meet every nonempty principal open over
+  the given algebraically closed field of characteristic zero.
+* `ExoticS4.Paper.Characters.JointTorsionPoints`: two fixed knot representations with
+  transcendental word traces meeting a joint open can be replaced by ground-field
+  representations meeting that open with their two words of distinct prime orders.
 
 The numerical certificate of Proposition 3.2 is in `ExoticS4.Certificate.Main`.
 -/
