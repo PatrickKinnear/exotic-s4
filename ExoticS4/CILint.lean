@@ -43,6 +43,7 @@ import ExoticS4.Lib.Annular.MatchingFoamCut
 import ExoticS4.Lib.Annular.MeridionalCut
 import ExoticS4.Lib.Annular.MeridionalLevels
 import ExoticS4.Lib.Annular.MeridionalRefinement
+import ExoticS4.Lib.Annular.MovingWireReduction
 import ExoticS4.Lib.Annular.Normalization
 import ExoticS4.Lib.Annular.OrientedCore
 import ExoticS4.Lib.Annular.PerfectLabelTStructure
@@ -844,11 +845,15 @@ import ExoticS4.Lib.Movie.InputDefining
 import ExoticS4.Lib.Movie.IntrinsicMorseReading
 import ExoticS4.Lib.Movie.LabelPoleCollar
 import ExoticS4.Lib.Movie.LatitudePoleReading
+import ExoticS4.Lib.Movie.LeeCollarCover
 import ExoticS4.Lib.Movie.LeeFilling
+import ExoticS4.Lib.Movie.LeeFiniteSurface
 import ExoticS4.Lib.Movie.LeeGraft
 import ExoticS4.Lib.Movie.LeeGraftGeometry
 import ExoticS4.Lib.Movie.LeeIsotopy
 import ExoticS4.Lib.Movie.LeeOrientationSum
+import ExoticS4.Lib.Movie.LeePants
+import ExoticS4.Lib.Movie.LeeSpectator
 import ExoticS4.Lib.Movie.LiftedCylinderEnds
 import ExoticS4.Lib.Movie.LinkCharts
 import ExoticS4.Lib.Movie.LinkCircles
@@ -1145,6 +1150,9 @@ import ExoticS4.Paper.Characters.MatchingQuartic
 import ExoticS4.Paper.Characters.MatchingRigidity
 import ExoticS4.Paper.Characters.MatchingSpreading
 import ExoticS4.Paper.Characters.MixedDerivation
+import ExoticS4.Paper.Characters.PeriodicDegreeReduction
+import ExoticS4.Paper.Characters.PeriodicReduction
+import ExoticS4.Paper.Characters.PeriodicTwistSequence
 import ExoticS4.Paper.Characters.PeripheralSpecialization
 import ExoticS4.Paper.Characters.PinCurveCount
 import ExoticS4.Paper.Characters.PinPoint
