@@ -9,6 +9,12 @@ and skein width in dimension four". "X l.N" and "F l.N" are lines of the `pdftot
 Node ids are those of `blueprint/` (110-node critical-path DAG); ids `H.*`, `T.*`, `A.*`, `C*`
 are added here.
 
+### Cross-cutting consistency tests
+
+| ID | Scope | Status |
+|---|---|---|
+| OBS.sign | X/F bend, winding, crossing, frame, bar and cut conventions | proved for the normalized closed coefficient diagram (obs-sign); geometric mixed placement open. [Sign conventions, two cuts and counterexamples](blueprint/sign-conventions.md) |
+
 ## 0. How the skeleton is organized
 
 - **Real definitions.** `Lib/Homological` (bigraded complexes, dg categories, modules, two-sided
