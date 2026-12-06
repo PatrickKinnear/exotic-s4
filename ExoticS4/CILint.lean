@@ -1257,9 +1257,14 @@ import ExoticS4.Paper.Characters.PinSliceModel
 import ExoticS4.Paper.Characters.PinSliceTests
 import ExoticS4.Paper.Characters.PinTraceCharts
 import ExoticS4.Paper.Characters.PrimePairFamily
+import ExoticS4.Paper.Characters.ProjectiveAutomorphisms
 import ExoticS4.Paper.Characters.ProjectiveFixedPoints
+import ExoticS4.Paper.Characters.ProjectiveFrames
 import ExoticS4.Paper.Characters.ProjectiveLineStabilizer
+import ExoticS4.Paper.Characters.ProjectiveNormalizer
 import ExoticS4.Paper.Characters.ProjectiveOrbitCount
+import ExoticS4.Paper.Characters.ProjectiveSemilinearTrace
+import ExoticS4.Paper.Characters.ProjectiveSylowLines
 import ExoticS4.Paper.Characters.ProjectiveSylowOrbits
 import ExoticS4.Paper.Characters.ProjectiveTranslationGroup
 import ExoticS4.Paper.Characters.QuadraticBranch
