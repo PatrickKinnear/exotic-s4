@@ -404,11 +404,14 @@ import ExoticS4.Lib.Gluing.Khovanov
 import ExoticS4.Lib.Gluing.MarkedBankSewing
 import ExoticS4.Lib.Gluing.MarkedCylinderHom
 import ExoticS4.Lib.Gluing.MarkedExcision
+import ExoticS4.Lib.Gluing.MixedWidth
 import ExoticS4.Lib.Gluing.OmittedDisk
 import ExoticS4.Lib.Gluing.OmittedDiskLift
 import ExoticS4.Lib.Gluing.OmittedDiskSigns
 import ExoticS4.Lib.Gluing.PositiveBank
+import ExoticS4.Lib.Gluing.RedReconnection
 import ExoticS4.Lib.Gluing.RelativeLift
+import ExoticS4.Lib.Gluing.SupportedReconnection
 import ExoticS4.Lib.Gluing.Sweep
 import ExoticS4.Lib.Gluing.SweepAlgebra.Character
 import ExoticS4.Lib.Gluing.SweepAlgebra.CoalescedBead
