@@ -620,6 +620,7 @@ import ExoticS4.Lib.Homological.DGCat.TensorLeftCone
 import ExoticS4.Lib.Homological.DGCat.TranslatedBar
 import ExoticS4.Lib.Homological.DGCat.WidthCounit
 import ExoticS4.Lib.Homological.DGCat.WidthDiagonal
+import ExoticS4.Lib.Homological.DGCat.WidthKanSewing
 import ExoticS4.Lib.Homological.DGCat.WidthPairing
 import ExoticS4.Lib.Homological.DGCat.Yoneda
 import ExoticS4.Lib.Homological.DeformationRetract
@@ -1670,6 +1671,7 @@ import ExoticS4.Paper.Sewing.TotalStringSupport
 import ExoticS4.Paper.Sewing.TransverseCircle
 import ExoticS4.Paper.Sewing.TransverseFeet
 import ExoticS4.Paper.SewingWidth
+import ExoticS4.Paper.SewingWidthTuple
 import ExoticS4.Paper.Survival.PairedComparison
 import ExoticS4.Paper.Survival.ProductCap
 import ExoticS4.Paper.VacuumJointFractions
