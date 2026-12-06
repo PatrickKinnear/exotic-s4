@@ -464,6 +464,7 @@ import ExoticS4.Lib.Homological.DGCat.Basic
 import ExoticS4.Lib.Homological.DGCat.ChangeOfRings
 import ExoticS4.Lib.Homological.DGCat.CofiberMap
 import ExoticS4.Lib.Homological.DGCat.CohomologyBar
+import ExoticS4.Lib.Homological.DGCat.CohomologyBarFaces
 import ExoticS4.Lib.Homological.DGCat.CommonDiagonal
 import ExoticS4.Lib.Homological.DGCat.CommonResidual
 import ExoticS4.Lib.Homological.DGCat.ConeComparison
