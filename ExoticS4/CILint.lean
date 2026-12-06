@@ -543,6 +543,7 @@ import ExoticS4.Lib.Movie.ParametricCuts
 import ExoticS4.Lib.Movie.PlanarLift
 import ExoticS4.Lib.Movie.PolygonLink
 import ExoticS4.Lib.Movie.PolygonProjection
+import ExoticS4.Lib.Movie.PrescribedCutFamilies
 import ExoticS4.Lib.Movie.ProjectionAtlasAdapters
 import ExoticS4.Lib.Movie.ProjectionBranch
 import ExoticS4.Lib.Movie.ProjectionDiagonal
@@ -551,6 +552,7 @@ import ExoticS4.Lib.Movie.ProjectionDoublePoints
 import ExoticS4.Lib.Movie.ProjectionMM7FramedNormalization
 import ExoticS4.Lib.Movie.ProjectionMM7Normalization
 import ExoticS4.Lib.Movie.ProjectionMultisheet
+import ExoticS4.Lib.Movie.ProtectedCutClearing
 import ExoticS4.Lib.Movie.PuncturedSurface
 import ExoticS4.Lib.Movie.RadialCollars
 import ExoticS4.Lib.Movie.RadialOrientation
