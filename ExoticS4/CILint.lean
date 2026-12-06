@@ -580,6 +580,7 @@ import ExoticS4.Lib.Strict.BarCompose
 import ExoticS4.Lib.Strict.BarComposeMap
 import ExoticS4.Lib.Strict.BarEndpoint
 import ExoticS4.Lib.Strict.BarFirst
+import ExoticS4.Lib.Strict.BarFirstCone
 import ExoticS4.Lib.Strict.BarPushforward
 import ExoticS4.Lib.Strict.BarReassociate
 import ExoticS4.Lib.Strict.BarReassociateLinear
@@ -595,6 +596,8 @@ import ExoticS4.Lib.Strict.BarTensorShuffleAssoc
 import ExoticS4.Lib.Strict.BarTensorShuffleUnit
 import ExoticS4.Lib.Strict.BarTransferSigns
 import ExoticS4.Lib.Strict.BarUnit
+import ExoticS4.Lib.Strict.BarUnitEquivalences
+import ExoticS4.Lib.Strict.BarUnitTriangle
 import ExoticS4.Lib.Strict.Bimodule
 import ExoticS4.Lib.Strict.BimoduleTwist
 import ExoticS4.Lib.Strict.Cofree
