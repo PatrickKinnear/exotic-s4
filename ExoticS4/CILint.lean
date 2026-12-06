@@ -1084,6 +1084,7 @@ import ExoticS4.Paper.Characters.DoubleTwistSpecialization
 import ExoticS4.Paper.Characters.External
 import ExoticS4.Paper.Characters.ExternalPoles
 import ExoticS4.Paper.Characters.FiniteExternal
+import ExoticS4.Paper.Characters.FiniteMixedDerivation
 import ExoticS4.Paper.Characters.FiniteTrace
 import ExoticS4.Paper.Characters.Galois
 import ExoticS4.Paper.Characters.GaussVariable
@@ -1101,6 +1102,7 @@ import ExoticS4.Paper.Characters.Matching
 import ExoticS4.Paper.Characters.MatchingFamily
 import ExoticS4.Paper.Characters.MatchingPullback
 import ExoticS4.Paper.Characters.MatchingSpreading
+import ExoticS4.Paper.Characters.MixedDerivationOrder
 import ExoticS4.Paper.Characters.PeripheralSpecialization
 import ExoticS4.Paper.Characters.PinPoint
 import ExoticS4.Paper.Characters.PrimePairFamily

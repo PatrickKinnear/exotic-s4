@@ -1,9 +1,13 @@
-import ExoticS4.Paper.Characters.RuledDifferential
-import TauCeti.RingTheory.Kaehler.Transcendental
-import TauCeti.RingTheory.Derivation.Localization
-import TauCeti.RingTheory.Derivation.MapCoeffs
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+module
+
+public import ExoticS4.Paper.Characters.RuledDifferential
+public import TauCeti.FieldTheory.RatFunc.Kaehler
+import Mathlib.FieldTheory.RatFunc.IntermediateField
+public import TauCeti.RingTheory.Kaehler.Transcendental
+public import TauCeti.RingTheory.Derivation.Localization
+public import TauCeti.RingTheory.Derivation.MapCoeffs
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 /-!
 # Transverse derivatives of a rational family
@@ -12,6 +16,8 @@ The algebraic independence test in X 1262–1265 lets us choose a derivative sep
 other coordinate whenever the derivative along the parameter is nonzero. This expresses
 the mixed component of the pullback of a two-form at the level of fields.
 -/
+
+public section
 
 open KaehlerDifferential TauCeti
 open scoped Polynomial
@@ -57,7 +63,7 @@ theorem exists_transverse_derivation {t u : F} (htu : AlgebraicIndependent k ![t
 variable (L : Type*) [Field L]
 
 /-- Differentiation in the rational parameter, with the coefficient field fixed (X 1262–1265). -/
-noncomputable def parameterDerivation : Derivation L (RatFunc L) (RatFunc L) :=
+@[expose] noncomputable def parameterDerivation : Derivation L (RatFunc L) (RatFunc L) :=
   ((kaehlerBasisRatFunc L).coord ()).compDer (D L (RatFunc L))
 
 variable [CharZero L]
@@ -83,7 +89,7 @@ variable {L} [Algebra k L]
 
 /-- Extend a derivation of the coefficient field by keeping the parameter fixed
 (X 1262–1265). -/
-noncomputable def coefficientDerivation (δ : Derivation k L L) :
+@[expose] noncomputable def coefficientDerivation (δ : Derivation k L L) :
     Derivation k (RatFunc L) (RatFunc L) :=
   ((Algebra.linearMap L[X] (RatFunc L)).compDer δ.mapCoeffsToPolynomial).extendOfIsLocalization
     L[X]⁰
