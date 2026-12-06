@@ -165,6 +165,7 @@ import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePivots
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePositiveCoefficients
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePositiveEdges
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePositiveEntries
+import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePositiveOrdinary
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeResolution
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeSchurCoefficients
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeSecondPivot
