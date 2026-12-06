@@ -517,6 +517,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.PassageCone
 import ExoticS4.Lib.Gluing.SweepAlgebra.PlacedBend
 import ExoticS4.Lib.Gluing.SweepAlgebra.Pole
 import ExoticS4.Lib.Gluing.SweepAlgebra.PolynomialComparison
+import ExoticS4.Lib.Gluing.SweepAlgebra.PrimaryJets
 import ExoticS4.Lib.Gluing.SweepAlgebra.SheetTranslation
 import ExoticS4.Lib.Gluing.SweepAlgebra.SignedBend
 import ExoticS4.Lib.Gluing.SweepAlgebra.Trace
