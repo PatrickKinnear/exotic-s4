@@ -1,3 +1,4 @@
+import ExoticS4.Paper.Manifold.ProductBarThetaRounding
 import ExoticS4.Paper.Manifold.ProductBarThetaCuffWord
 import ExoticS4.Paper.Manifold.BarSelfTransport
 import TauCeti.Topology.Homotopy.Path
@@ -9,7 +10,7 @@ Following the basepoint during the isotopy gives a compatible tail at the
 smooth endpoint, on the boundary and at every inward height (X l.1619–1629).
 -/
 
-open scoped unitInterval
+open scoped unitInterval Manifold ContDiff
 namespace ExoticS4.KnotBar.ProductBar.ThetaBand
 
 open private reading reading_upper reading_lower from ExoticS4.Paper.Manifold.ProductBarThetaCuffWord
@@ -108,5 +109,26 @@ theorem roundedCuffs_commonTail {d : C(Circle, RoundedBoundary)} (H : outerCuff.
   apply pathClass_eq
   exact ((Path.Homotopic.refl t).hcomp
     ((pathClass_eq_iff.mp ha).map _)).hcomp (Path.Homotopic.refl t.symm)
+
+/-- One smooth outer cuff works simultaneously at all negative heights, with two
+positive-width protected self collars and one marked bar base path at each level
+(X l.1619–1629). -/
+theorem exists_marked_smooth_outerCuff :
+    ∃ (d : C(Circle, RoundedBoundary)) (δ : Bool → ℝ),
+      Topology.IsEmbedding d ∧ ContMDiff (𝓡 1) (𝓡 2) ∞ d ∧
+      (∀ z, Function.Injective (mfderiv (𝓡 1) (𝓡 2) d z)) ∧
+      (∀ b, 0 < δ b ∧ Disjoint (Set.range d) (closedSelfCollar b (δ b))) ∧
+      ∀ {h : ℝ} (hh : h < 0),
+        let E := roundedCollaredGenusTwoEnd
+        let j := (E.boundaryParallelSurface hh).incl
+        ∃ (t : Path E.basepoint (j (selfCuff true 1))) (a : Path (selfCuff true 1) (d 1)),
+          let atBase (l : Path (selfCuff true 1) (selfCuff true 1)) :=
+            pathClass ((t.trans (l.map j.continuous)).trans t.symm)
+          atBase (basedSelf true) = E.cuffClass 0 ∧ atBase (basedSelf false) = E.cuffClass 1 ∧
+            atBase ((a.trans (Circle.expLoop.map d.continuous)).trans a.symm) =
+              E.cuffClass 0 * (E.cuffClass 1)⁻¹ := by
+  obtain ⟨δ, _, d, hδ, _, _, _, he, hs, hi, H, hH⟩ := exists_smooth_outerCuff
+  refine ⟨d, δ, he, hs, hi, fun b => ⟨hδ b, ?_⟩, fun hh => roundedCuffs_commonTail H hh⟩
+  simpa only [H.apply_one] using (hH 1).2.2 b
 
 end ExoticS4.KnotBar.ProductBar.ThetaBand
