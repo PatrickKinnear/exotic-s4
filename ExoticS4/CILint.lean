@@ -229,6 +229,7 @@ import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreePositiveSchurCorner
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeResolution
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeSchurCoefficients
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeSecondPivot
+import ExoticS4.Lib.Gl2.Tangle.Reidemeister.ThreeSignedDelooping
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.Two
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoFoams
 import ExoticS4.Lib.Gl2.Tangle.Reidemeister.TwoMaps
