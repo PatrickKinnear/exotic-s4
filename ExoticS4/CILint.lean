@@ -6,9 +6,13 @@ import ExoticS4.Certificate.ListPoly
 import ExoticS4.Certificate.Main
 import ExoticS4.Certificate.Quartic
 import ExoticS4.Lib.Algebra.PeripheralTrace
+import ExoticS4.Lib.Algebra.PoleRescaling
+import ExoticS4.Lib.Algebra.ReciprocalPoint
+import ExoticS4.Lib.Algebra.RescaledRelations
 import ExoticS4.Lib.Algebra.Support
 import ExoticS4.Lib.Algebra.Toolkit
 import ExoticS4.Lib.Algebra.Trace
+import ExoticS4.Lib.Algebra.ValuationScale
 import ExoticS4.Lib.Annular.ArcChains
 import ExoticS4.Lib.Annular.CutCoherence
 import ExoticS4.Lib.Annular.CutRadii
@@ -410,6 +414,7 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.Character
 import ExoticS4.Lib.Gluing.SweepAlgebra.CoalescedBead
 import ExoticS4.Lib.Gluing.SweepAlgebra.CollisionFiltration
 import ExoticS4.Lib.Gluing.SweepAlgebra.Crossing
+import ExoticS4.Lib.Gluing.SweepAlgebra.FiniteCharacter
 import ExoticS4.Lib.Gluing.SweepAlgebra.FractionActions
 import ExoticS4.Lib.Gluing.SweepAlgebra.LaurentSupport
 import ExoticS4.Lib.Gluing.SweepAlgebra.Localization
@@ -1042,6 +1047,9 @@ import ExoticS4.Paper.Characters.DoubleTwistCurve
 import ExoticS4.Paper.Characters.DoubleTwistDiscriminant
 import ExoticS4.Paper.Characters.DoubleTwistRationalPoint
 import ExoticS4.Paper.Characters.External
+import ExoticS4.Paper.Characters.ExternalPoles
+import ExoticS4.Paper.Characters.FiniteExternal
+import ExoticS4.Paper.Characters.FiniteTrace
 import ExoticS4.Paper.Characters.Galois
 import ExoticS4.Paper.Characters.GaussVariable
 import ExoticS4.Paper.Characters.Generic
@@ -1059,6 +1067,7 @@ import ExoticS4.Paper.Characters.PrimePairFamily
 import ExoticS4.Paper.Characters.QuadraticBranch
 import ExoticS4.Paper.Characters.RationalSpecialization
 import ExoticS4.Paper.Characters.Recovery
+import ExoticS4.Paper.Characters.ReducedPoint
 import ExoticS4.Paper.Characters.SatellitePoint
 import ExoticS4.Paper.Characters.SatelliteRealization
 import ExoticS4.Paper.Characters.TorsionFiber
