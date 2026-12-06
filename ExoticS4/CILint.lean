@@ -380,6 +380,8 @@ import ExoticS4.Lib.Movie.BallContracts
 import ExoticS4.Lib.Movie.BoundaryComparison
 import ExoticS4.Lib.Movie.CarrierTransport
 import ExoticS4.Lib.Movie.ClosedSurface
+import ExoticS4.Lib.Movie.CommonSurface
+import ExoticS4.Lib.Movie.CommonSurfaceModel
 import ExoticS4.Lib.Movie.ComponentTwist
 import ExoticS4.Lib.Movie.Continuation
 import ExoticS4.Lib.Movie.Contracts
@@ -420,6 +422,7 @@ import ExoticS4.Lib.Movie.NormalFraming
 import ExoticS4.Lib.Movie.NormalGauge
 import ExoticS4.Lib.Movie.OrientationContinuity
 import ExoticS4.Lib.Movie.OrientationExact
+import ExoticS4.Lib.Movie.ParametricCuts
 import ExoticS4.Lib.Movie.PlanarLift
 import ExoticS4.Lib.Movie.PolygonLink
 import ExoticS4.Lib.Movie.PolygonProjection
@@ -433,6 +436,7 @@ import ExoticS4.Lib.Movie.RadialCollars
 import ExoticS4.Lib.Movie.RadialOrientation
 import ExoticS4.Lib.Movie.RegularLevels
 import ExoticS4.Lib.Movie.RegularSlabs
+import ExoticS4.Lib.Movie.RelativeCutExistence
 import ExoticS4.Lib.Movie.RelativeSmoothing
 import ExoticS4.Lib.Movie.RelativeValueCrossings
 import ExoticS4.Lib.Movie.ResidualFamilies
@@ -440,7 +444,9 @@ import ExoticS4.Lib.Movie.ResidualStep
 import ExoticS4.Lib.Movie.ScalarCerf
 import ExoticS4.Lib.Movie.SlabRealization
 import ExoticS4.Lib.Movie.SmallDisplacement
+import ExoticS4.Lib.Movie.SmoothCutFamilies
 import ExoticS4.Lib.Movie.SpatialSlabs
+import ExoticS4.Lib.Movie.SubstitutionCuts
 import ExoticS4.Lib.Movie.SurfaceCharts
 import ExoticS4.Lib.Movie.SurfaceOrientation
 import ExoticS4.Lib.Movie.TimeCharts
