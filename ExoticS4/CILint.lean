@@ -1588,6 +1588,7 @@ import ExoticS4.Paper.Manifold.ProductBarSelf
 import ExoticS4.Paper.Manifold.ProductBarSmoothRadius
 import ExoticS4.Paper.Manifold.ProductBarThetaBand
 import ExoticS4.Paper.Manifold.ProductBarThetaBridge
+import ExoticS4.Paper.Manifold.ProductBarThetaCorners
 import ExoticS4.Paper.Manifold.ProductBarThetaCuffWord
 import ExoticS4.Paper.Manifold.ProductBarThetaOuter
 import ExoticS4.Paper.Manifold.ProductBarThetaSweep
@@ -1764,6 +1765,7 @@ import ExoticS4.Spikes.Bar12ProjectiveImage
 import ExoticS4.Spikes.ClosedEvaluation
 import ExoticS4.Spikes.ClosedSignCuts
 import ExoticS4.Spikes.CompletedGridCharts
+import ExoticS4.Spikes.CounitPrism
 import ExoticS4.Spikes.DetectionSigns
 import ExoticS4.Spikes.DetectorTwistWords
 import ExoticS4.Spikes.DiagonalCofiber
