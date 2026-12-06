@@ -397,6 +397,7 @@ import ExoticS4.Lib.Movie.FlagDiagonalFiniteness
 import ExoticS4.Lib.Movie.FlagGeneric
 import ExoticS4.Lib.Movie.Fragmentation
 import ExoticS4.Lib.Movie.FragmentationCover
+import ExoticS4.Lib.Movie.FramedBranchModels
 import ExoticS4.Lib.Movie.FramedDiagram
 import ExoticS4.Lib.Movie.FramedPerturbation
 import ExoticS4.Lib.Movie.FramedVocabulary
