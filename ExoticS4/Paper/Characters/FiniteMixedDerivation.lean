@@ -34,7 +34,9 @@ private theorem polynomial_integral_adic (p : L[X]) :
     Place.ord_adicOfIrreducible_algebraMap hq]
   exact_mod_cast (Int.natCast_nonneg (multiplicity q p))
 
-private theorem derivation_integral_adic (D : Derivation k (RatFunc L) (RatFunc L))
+/-- Integrality of the derivatives of the constants and parameter implies that the derivation
+preserves the finite valuation ring. -/
+theorem derivation_integral_adic_of_C_X (D : Derivation k (RatFunc L) (RatFunc L))
     (hC : ∀ a : L, 0 ≤ (Place.adicOfIrreducible hq).valuation.addVal (D (RatFunc.C a)))
     (hX : 0 ≤ (Place.adicOfIrreducible hq).valuation.addVal (D RatFunc.X)) (f : RatFunc L)
     (hf : 0 ≤ (Place.adicOfIrreducible hq).valuation.addVal f) :
@@ -76,26 +78,28 @@ private theorem derivation_integral_adic (D : Derivation k (RatFunc L) (RatFunc 
   rw [v.map_mul]
   exact add_nonneg hf (hpoly _)
 
+/-- The parameter derivative is normalized by its value on the affine parameter. -/
+@[simp] theorem parameterDerivation_X : parameterDerivation L RatFunc.X = 1 := by
+  change ((kaehlerBasisRatFunc L).coord ()) (KaehlerDifferential.D L _ RatFunc.X) = 1
+  rw [← kaehlerBasisRatFunc_apply L ()]
+  simp only [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same]
+
 /-- Parameter differentiation preserves the valuation ring at every finite parameter place. -/
 theorem parameterDerivation_integral_adic (f : RatFunc L)
     (hf : 0 ≤ (Place.adicOfIrreducible hq).valuation.addVal f) :
     0 ≤ (Place.adicOfIrreducible hq).valuation.addVal (parameterDerivation L f) := by
-  apply derivation_integral_adic hq _ _ _ f hf
+  apply derivation_integral_adic_of_C_X hq _ _ _ f hf
   · intro a
     rw [← RatFunc.algebraMap_eq_C, Derivation.map_algebraMap]
     simp
-  · have hX : parameterDerivation L RatFunc.X = 1 := by
-      change ((kaehlerBasisRatFunc L).coord ()) (KaehlerDifferential.D L _ RatFunc.X) = 1
-      rw [← kaehlerBasisRatFunc_apply L ()]
-      simp only [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_eq_same]
-    simp [hX]
+  · simp
 
 /-- A coefficient derivation preserves the valuation ring at every finite parameter place,
 including places where it differentiates the defining irreducible polynomial nontrivially. -/
 theorem coefficientDerivation_integral_adic (δ : Derivation k L L) (f : RatFunc L)
     (hf : 0 ≤ (Place.adicOfIrreducible hq).valuation.addVal f) :
     0 ≤ (Place.adicOfIrreducible hq).valuation.addVal (coefficientDerivation δ f) := by
-  apply derivation_integral_adic hq _ _ _ f hf
+  apply derivation_integral_adic_of_C_X hq _ _ _ f hf
   · intro a
     rw [coefficientDerivation_C, ← RatFunc.algebraMap_C]
     exact polynomial_integral_adic hq _
