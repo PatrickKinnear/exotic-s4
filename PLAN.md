@@ -89,7 +89,7 @@ are added here.
 |---|---|---|---|---|---|
 | C1 | `Gl2DiskTheory k` | `Lib/Interfaces/Gl2Disk.lean` | `exists_gl2DiskTheory`, proved in `Lib/Gl2/Disk.lean` (matching objects) | F.1-F.3 | L-XL |
 | C2 | `CoherentDiskAlgebra k T` | `Lib/Gluing/Theory.lean` | field `disks` of C3 | F.4-F.6 | XL |
-| C3 | `DerivedGluingTheory k` (local inputs only) | `Lib/Gluing/Theory.lean` | `exists_derivedGluingTheory` (sorry); chosen evaluation is `VacuumSewing.eval` (C8) | F.1-F.6, includes C1, C2, C5; F.7-F.9 restricted to C8 | XL. [U17](blueprint/spikes/U17.md) proves that even with the disk and turns fixed, scalar labels fail the one-arc bend (rank 1 versus 2). |
+| C3 | `DerivedGluingTheory k` (local inputs only) | `Lib/Gluing/Theory.lean` | `exists_derivedGluingTheory` (sorry); chosen evaluation is `VacuumSewing.eval` (C8) | F.1-F.6, includes C1, C2, C5; F.7-F.9 restricted to C8 | XL. [U17](blueprint/spikes/U17.md) requires a signed ball marking of these disks; the scalar algebra fails the one-arc bend (rank 1 versus 2). |
 | C4 | `SweepTheory k F G` | `Lib/Gluing/Sweep.lean` | in-progress (U05), TRL 3 general, 4 for the [four-wire test](blueprint/spikes/U05.md); field `sweeps` of C8 | F.13-F.25 | XL |
 | C5 | `LasagnaTheory k`: a `LasagnaAlgebra k` with `span_empty`; `S`, `invariance`, `sphere_rank`, `torusPairs` are constructed from `Skein A X o ∅` (done, no sorry) | `Lib/Lasagna/Module.lean`; `Lib/Lasagna/{Surface,Filling,Skein,Map,Compress,Sphere,Torus}.lean` | field `lasagna` of C3 | Morrison-Walker-Wedrich module, invariance, `S⁴`, torus pairs; open: the algebra is a parameter (C5a) | XL |
 | C5a | Signed Khovanov lasagna algebra and identification with `DerivedGluingTheory.lasagna` | `Lib/Lasagna/{Skein,Module,SignedInputs,Reindex}.lean`, `Lib/Homological/Kunneth.lean` | partial (U01: signed skein #550, presented link maps #564, algebraic Künneth #677) | MWW Proposition 4.15 and Theorem 5.2, F l.199–210 and 1287–1302 | The signed skein relations use Koszul transport. The canonical tensor-of-classes map is an isomorphism over a field. An actual split quasi-isomorphism gives the split link map, preserving summed bidegrees. The map is natural in both chain maps and carries homogeneous swaps with the Koszul sign. The geometric split chain comparison, tree independence, grafts and `khovanovLasagnaTheory` remain open. |
@@ -104,6 +104,8 @@ are added here.
 ### Endgame scope reduction (Astra Section 3 A/C)
 
 The local `DerivedGluingTheory` package retains `gl2` at `T = 0`, `disks`, and `lasagna`.
+The U17 interface now requires the signed ball marking that the [#482 spike](blueprint/spikes/U17.md) found missing.
+The fixed-cut, pin-field and pointed cap comparisons are required by the joint constructor. Their geometric existence is open.
 Its existence node still requires characteristic zero. The closed evaluation is now
 `VacuumSewing.eval : ClosedEvaluation k G.lasagna K.X K.o K.cutY`, for the single chosen
 knot-bar manifold and cut. The removed universal `eval` and decomposition `invariance`
