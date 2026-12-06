@@ -1663,6 +1663,7 @@ import ExoticS4.Paper.Manifold.TransportLoops
 import ExoticS4.Paper.Manifold.Twist
 import ExoticS4.Paper.Manifold.UnknotBarMarking
 import ExoticS4.Paper.MarkedMeridionalCut
+import ExoticS4.Paper.MarkedSeamVolume
 import ExoticS4.Paper.MatchedPin
 import ExoticS4.Paper.MeridionalBendCalibration
 import ExoticS4.Paper.MeridionalCharge
@@ -1736,6 +1737,9 @@ import ExoticS4.Paper.PlanarHom.TrackOrder
 import ExoticS4.Paper.PlanarHom.Tracks
 import ExoticS4.Paper.PlanarHom.VertexSplit
 import ExoticS4.Paper.Polygon
+import ExoticS4.Paper.SeamVolumeCap
+import ExoticS4.Paper.SeamVolumeFoam
+import ExoticS4.Paper.SeamVolumeGeometry
 import ExoticS4.Paper.SelectedTail
 import ExoticS4.Paper.Sewing
 import ExoticS4.Paper.Sewing.CuffFractions
@@ -1818,6 +1822,7 @@ import ExoticS4.Spikes.MeridionalFoamStacks
 import ExoticS4.Spikes.MeridionalLongitude
 import ExoticS4.Spikes.MeridionalReadingKernel
 import ExoticS4.Spikes.MeridionalThroughBraid
+import ExoticS4.Spikes.MixedDotSpecialization
 import ExoticS4.Spikes.PantsCuts
 import ExoticS4.Spikes.PlacedRoundingBirth
 import ExoticS4.Spikes.PointedSector
