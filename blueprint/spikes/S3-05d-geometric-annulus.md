@@ -4,6 +4,8 @@ III.3 / C9 remains at **TRL 2** on the geometric annulus. The three tests below 
 
 The [signed meridional excision follow-up](S3-05e-signed-meridional-excision.md) checks the product-collar contraction on the marked disk, the incompatible-sector boundary test, and a sign ambiguity that changes a positive core identity in the same C9 comparison.
 
+[S3-05f](S3-05f-annular-realization.md) proves derived Yoneda and the zero and extension-cone tests in this localization. It assembles the marked comparison conditional on geometric realization, braided placement and the later reconstruction and radial data.
+
 ## 1. Gluing and augmentation on the powers and their summands
 
 **VERDICT — PASS on strict identity bands and homotopy summands, TRL 4. FAIL for the inference from pairwise quasi-isomorphisms, TRL 4. Geometric gluing remains open.**
