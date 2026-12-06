@@ -1138,6 +1138,7 @@ import ExoticS4.Paper.Characters.Companion
 import ExoticS4.Paper.Characters.CompanionMatching
 import ExoticS4.Paper.Characters.CompanionPinActivity
 import ExoticS4.Paper.Characters.CompanionSignGluing
+import ExoticS4.Paper.Characters.ConcreteBarPresentations
 import ExoticS4.Paper.Characters.CycleFaceOpen
 import ExoticS4.Paper.Characters.CyclotomicDisjoint
 import ExoticS4.Paper.Characters.CyclotomicReduction
