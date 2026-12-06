@@ -1025,6 +1025,8 @@ import ExoticS4.Paper.AnnularShadow
 import ExoticS4.Paper.BasedPageLoops
 import ExoticS4.Paper.Characters
 import ExoticS4.Paper.Characters.Companion
+import ExoticS4.Paper.Characters.CompanionMatching
+import ExoticS4.Paper.Characters.CompanionSignGluing
 import ExoticS4.Paper.Characters.CyclotomicDisjoint
 import ExoticS4.Paper.Characters.CyclotomicReduction
 import ExoticS4.Paper.Characters.CyclotomicTrace
