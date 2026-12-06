@@ -1141,6 +1141,7 @@ import ExoticS4.Paper.Characters.TranscendentalDensityTorus
 import ExoticS4.Paper.Characters.TwoPrimeCharacters
 import ExoticS4.Paper.Characters.VaryingPrimes
 import ExoticS4.Paper.Characters.WeierstrassDegree
+import ExoticS4.Paper.Characters.WeierstrassPlace
 import ExoticS4.Paper.Construction
 import ExoticS4.Paper.Detection
 import ExoticS4.Paper.DetectionComparison
