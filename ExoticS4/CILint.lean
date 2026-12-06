@@ -250,6 +250,7 @@ import ExoticS4.Lib.Gl2.Tangle.Movie.MM2
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM3
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM4
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM5
+import ExoticS4.Lib.Gl2.Tangle.Movie.MM5Mixed
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM5Uniform
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM6
 import ExoticS4.Lib.Gl2.Tangle.Movie.MM7
