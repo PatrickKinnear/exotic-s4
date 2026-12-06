@@ -739,6 +739,7 @@ import ExoticS4.Lib.Movie.ClosedSurface
 import ExoticS4.Lib.Movie.CollarTransition
 import ExoticS4.Lib.Movie.CollarTurn
 import ExoticS4.Lib.Movie.CollaredPasting
+import ExoticS4.Lib.Movie.CollisionSubdivision
 import ExoticS4.Lib.Movie.CommonLowerCut
 import ExoticS4.Lib.Movie.CommonSurface
 import ExoticS4.Lib.Movie.CommonSurfaceModel
@@ -788,6 +789,7 @@ import ExoticS4.Lib.Movie.ExceptionalQuadrupleStills
 import ExoticS4.Lib.Movie.ExceptionalQuadrupleTangent
 import ExoticS4.Lib.Movie.ExceptionalQuadrupleWord
 import ExoticS4.Lib.Movie.ExceptionalTriple
+import ExoticS4.Lib.Movie.ExtraSheetCollision
 import ExoticS4.Lib.Movie.FiniteFragmentation
 import ExoticS4.Lib.Movie.FiniteModelCover
 import ExoticS4.Lib.Movie.FiniteModelReading
@@ -836,6 +838,7 @@ import ExoticS4.Lib.Movie.FramedPerturbation
 import ExoticS4.Lib.Movie.FramedSpatialTransport
 import ExoticS4.Lib.Movie.FramedTube
 import ExoticS4.Lib.Movie.FramedVocabulary
+import ExoticS4.Lib.Movie.FrozenCrossing
 import ExoticS4.Lib.Movie.GeneratedLee
 import ExoticS4.Lib.Movie.Geometric
 import ExoticS4.Lib.Movie.GermTransport
@@ -985,6 +988,7 @@ import ExoticS4.Lib.Movie.RelativeCutExistence
 import ExoticS4.Lib.Movie.RelativeEndpointSplice
 import ExoticS4.Lib.Movie.RelativeFlagFamily
 import ExoticS4.Lib.Movie.RelativeOrdinaryNormalization
+import ExoticS4.Lib.Movie.RelativeShellIncrement
 import ExoticS4.Lib.Movie.RelativeSmoothing
 import ExoticS4.Lib.Movie.RelativeTube
 import ExoticS4.Lib.Movie.RelativeValueCrossings
@@ -1167,6 +1171,8 @@ import ExoticS4.Paper.Characters.MatchingPullback
 import ExoticS4.Paper.Characters.MatchingQuartic
 import ExoticS4.Paper.Characters.MatchingRigidity
 import ExoticS4.Paper.Characters.MatchingSpreading
+import ExoticS4.Paper.Characters.MatchingTrace
+import ExoticS4.Paper.Characters.MatchingTracePoint
 import ExoticS4.Paper.Characters.MixedDerivation
 import ExoticS4.Paper.Characters.PeriodicDegreeReduction
 import ExoticS4.Paper.Characters.PeriodicReduction
