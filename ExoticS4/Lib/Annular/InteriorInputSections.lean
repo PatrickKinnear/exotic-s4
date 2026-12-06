@@ -159,27 +159,52 @@ theorem exists_positiveExteriorLocalProduct (hU : (U : Set N) ⊆ I.interior N)
   exact ⟨W, hb,
     e.trans ((Homeomorph.refl W).prodCongr (positiveExteriorFiber source ports b)), fun _ => rfl⟩
 
-/-- F 391–398. Over a normal paracompact input space the local products give
-the Serre lifting property. The collar transport hypothesis specifies a
-continuous action on the given exterior, including its prescribed collars. -/
+/-- F 391–398. The compatible positive exterior projection is a Serre fibration.
+For a lifting problem, pull the local products back to the compact metrizable
+parameter cylinder and apply local-to-global lifting there. -/
 theorem serreFibration_positiveInputs_interior
-    [NormalSpace BallInputs] [ParacompactSpace BallInputs]
     (hU : (U : Set N) ⊆ I.interior N)
     (htransport : ∀ (g : Fixer) (a : Exterior) (i : Fin n) (x : D₃),
       (projection (g • a)).val i x = g.val ((projection a).val i x)) :
     TopCat.serreFibrations (_root_.TopCat.ofHom projection) := by
   choose W hb e he using fun b =>
     exists_positiveExteriorLocalProduct source ports hU htransport b
-  have hf : IsHurewiczFibration.{0} (projection : Exterior → BallInputs) := by
-    refine isHurewiczFibration_of_isOpenCover
-      (U := fun b => (W b : Set BallInputs))
-      (projection : C(Exterior, BallInputs)).continuous
-      (fun b => (W b).isOpen) (fun b => ⟨b, hb b⟩) ?_
+  refine TopCat.mem_serreFibrations_iff_cube.mpr fun k f H hH => ?_
+  let A := Fin k → unitInterval
+  let Cylinder := unitInterval × A
+  let Pullback := {q : Cylinder × Exterior // H q.1 = projection q.2}
+  let p : Pullback → Cylinder := fun q => q.val.1
+  let toExterior : C(Pullback, Exterior) :=
+    ⟨fun q => q.val.2, continuous_snd.comp continuous_subtypeVal⟩
+  let V (b : BallInputs) : Set Cylinder := H ⁻¹' (W b : Set BallInputs)
+  have hp : IsHurewiczFibration.{0} p := by
+    refine isHurewiczFibration_of_isOpenCover (U := V)
+      (continuous_fst.comp continuous_subtypeVal)
+      (fun b => (W b).isOpen.preimage H.continuous)
+      (fun z => ⟨H z, hb (H z)⟩) ?_
     intro b
-    have hp : (W b : Set BallInputs).restrictPreimage (projection : Exterior → BallInputs) =
-        Prod.fst ∘ e b := funext fun a => Subtype.ext (he b a).symm
-    exact hp.symm ▸ (isHurewiczFibration_fst _).comp_homeomorph (e b)
-  exact hf.mem_serreFibrations
+    have hlocal : IsHurewiczFibration.{0}
+        ((W b : Set BallInputs).restrictPreimage (projection : Exterior → BallInputs)) := by
+      have heq : (W b : Set BallInputs).restrictPreimage (projection : Exterior → BallInputs) =
+          Prod.fst ∘ e b := funext fun a => Subtype.ext (he b a).symm
+      exact heq.symm ▸ (isHurewiczFibration_fst _).comp_homeomorph (e b)
+    refine isHurewiczFibration_iff.mpr
+      ⟨((continuous_fst.comp continuous_subtypeVal).comp continuous_subtypeVal).subtype_mk _,
+        fun X _ start h hstart => ?_⟩
+    let start' : C(X, Exterior) := toExterior.comp ((ContinuousMap.subtypeVal _).comp start)
+    let h' : C(unitInterval × X, BallInputs) := H.comp ((ContinuousMap.subtypeVal _).comp h)
+    obtain ⟨g, hg, hg₀⟩ := (hlocal.hasHomotopyLiftingProperty X).exists_lift_of_mem
+      start' h' (fun z => (h z).property) (fun x =>
+        (congrArg (fun z : V b => H z.val) (hstart x)).trans (start x).val.property)
+    exact ⟨⟨fun z => ⟨⟨((h z).val, g z), (congrFun hg z).symm⟩, (h z).property⟩,
+        by fun_prop⟩, funext fun _ => rfl, fun x =>
+      Subtype.ext (Subtype.ext (Prod.ext (congrArg Subtype.val (hstart x)) (hg₀ x)))⟩
+  let start : C(A, Pullback) := ⟨fun a => ⟨((0, a), f a), hH a⟩, by fun_prop⟩
+  obtain ⟨g, hg, hg₀⟩ := hp.hasHomotopyLiftingProperty A start
+    (ContinuousMap.id Cylinder) (fun _ => rfl)
+  exact ⟨toExterior.comp g, funext fun z =>
+      (g z).property.symm.trans (congrArg H (congrFun hg z)),
+    fun a => congrArg toExterior (hg₀ a)⟩
 
 end PositiveExterior
 
