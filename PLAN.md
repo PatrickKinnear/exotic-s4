@@ -848,6 +848,8 @@ The algebraic C11 comparisons in [U12](blueprint/spikes/U12.md) are at TRL 5. Th
 | MAIN | | `exists_exotic_sphere`, `smooth_poincare_dimension_four_false` | `Main.lean` | T | S | C3, C6-C11, I.11, G.3b | done (conditional assembly) | `Type` (universe 0); [U17](blueprint/spikes/U17.md) tracks the admitted joint input |
 | MAIN.audit | The headline admission and construction-obligation map | `blueprint/admissions.md`, `scripts/` | D | S | MAIN | in-progress (U17: admission map) | Audit the actual kernel dependencies and the interfaces behind the joint witness. |
 
+| EXT.difftop.use | Standard inputs for the framed exteriors and movie heights | Interior transports and base comparison | `Lib/Annular/`, `Lib/Movie/Height.lean` | T | M | EXT.difftop, S3-04f | in-progress (difftop: consumer wiring) | Apply the supported sections and the centre-jet comparison to the framed-exterior models. |
+
 ## 4. Places where no faithful statement could be made
 
 1. **F.4-F.7, F.10 (coherent disk algebra, `C(M;p)`, Lemma F:1.2).** The statements are about
