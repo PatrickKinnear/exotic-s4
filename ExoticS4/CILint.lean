@@ -1122,6 +1122,7 @@ import ExoticS4.Paper.Manifold.BarPantsCollar
 import ExoticS4.Paper.Manifold.BarSelfTransport
 import ExoticS4.Paper.Manifold.BarVanKampen
 import ExoticS4.Paper.Manifold.BarVanKampenCollapse
+import ExoticS4.Paper.Manifold.BarZeroThreeCollars
 import ExoticS4.Paper.Manifold.BaseEndSeams
 import ExoticS4.Paper.Manifold.Bundle
 import ExoticS4.Paper.Manifold.BundleBaseLoops
