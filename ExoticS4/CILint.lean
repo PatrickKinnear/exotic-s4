@@ -5,6 +5,7 @@ import ExoticS4.Certificate.Data
 import ExoticS4.Certificate.ListPoly
 import ExoticS4.Certificate.Main
 import ExoticS4.Certificate.Quartic
+import ExoticS4.Lib.Algebra.PeripheralTrace
 import ExoticS4.Lib.Algebra.Support
 import ExoticS4.Lib.Algebra.Toolkit
 import ExoticS4.Lib.Algebra.Trace
@@ -415,6 +416,10 @@ import ExoticS4.Lib.Gluing.SweepAlgebra.PolynomialComparison
 import ExoticS4.Lib.Gluing.SweepAlgebra.SheetTranslation
 import ExoticS4.Lib.Gluing.SweepAlgebra.SignedBend
 import ExoticS4.Lib.Gluing.SweepAlgebra.Trace
+import ExoticS4.Lib.Gluing.SweepAlgebra.TracePoint
+import ExoticS4.Lib.Gluing.SweepAlgebra.TraceQuotient
+import ExoticS4.Lib.Gluing.SweepAlgebra.TraceRealization
+import ExoticS4.Lib.Gluing.SweepAlgebra.VertexRealization
 import ExoticS4.Lib.Gluing.SweepAlgebra.WeightChange
 import ExoticS4.Lib.Gluing.SweepAlgebra.Width
 import ExoticS4.Lib.Gluing.SweepGeometry
@@ -1035,11 +1040,16 @@ import ExoticS4.Paper.Characters.GoodReduction
 import ExoticS4.Paper.Characters.Longitude
 import ExoticS4.Paper.Characters.Marking
 import ExoticS4.Paper.Characters.MarkingTestFields
+import ExoticS4.Paper.Characters.MatchedCoordinateRing
+import ExoticS4.Paper.Characters.MatchedPoint
 import ExoticS4.Paper.Characters.Matching
+import ExoticS4.Paper.Characters.PinPoint
 import ExoticS4.Paper.Characters.PrimePairFamily
 import ExoticS4.Paper.Characters.QuadraticBranch
 import ExoticS4.Paper.Characters.RationalSpecialization
 import ExoticS4.Paper.Characters.Recovery
+import ExoticS4.Paper.Characters.SatellitePoint
+import ExoticS4.Paper.Characters.SatelliteRealization
 import ExoticS4.Paper.Characters.TorsionFiber
 import ExoticS4.Paper.Characters.Trace
 import ExoticS4.Paper.Characters.TranscendentalDegree
