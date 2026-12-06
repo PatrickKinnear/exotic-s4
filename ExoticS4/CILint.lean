@@ -482,6 +482,7 @@ import ExoticS4.Lib.Gluing.CollaredCut
 import ExoticS4.Lib.Gluing.CutBaseChange
 import ExoticS4.Lib.Gluing.CutGeometry
 import ExoticS4.Lib.Gluing.CutWidthPairing
+import ExoticS4.Lib.Gluing.IndependentPageHom
 import ExoticS4.Lib.Gluing.Khovanov
 import ExoticS4.Lib.Gluing.LiftedDiskBirth
 import ExoticS4.Lib.Gluing.MarkedBankSewing
