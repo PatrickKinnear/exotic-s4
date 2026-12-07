@@ -549,6 +549,7 @@ import ExoticS4.Lib.Gluing.MixedWidth
 import ExoticS4.Lib.Gluing.OmittedDisk
 import ExoticS4.Lib.Gluing.OmittedDiskLift
 import ExoticS4.Lib.Gluing.OmittedDiskSigns
+import ExoticS4.Lib.Gluing.PageEndSlide
 import ExoticS4.Lib.Gluing.PositiveBank
 import ExoticS4.Lib.Gluing.RedReconnection
 import ExoticS4.Lib.Gluing.ReflectedBankStack
@@ -923,6 +924,7 @@ import ExoticS4.Lib.Movie.DistantProjectionSites
 import ExoticS4.Lib.Movie.DistinctHeightRealization
 import ExoticS4.Lib.Movie.EmbeddedHeight
 import ExoticS4.Lib.Movie.EmbeddedPerturbation
+import ExoticS4.Lib.Movie.EndpointSiteTests
 import ExoticS4.Lib.Movie.EndpointWhitney
 import ExoticS4.Lib.Movie.EventEndpointRecut
 import ExoticS4.Lib.Movie.ExactSpatialExtension
@@ -1140,6 +1142,7 @@ import ExoticS4.Lib.Movie.ProjectionTieFiniteness
 import ExoticS4.Lib.Movie.ProjectionTripleReading
 import ExoticS4.Lib.Movie.ProtectedCutClearing
 import ExoticS4.Lib.Movie.ProtectedProfileReading
+import ExoticS4.Lib.Movie.ProtectedSourceCollision
 import ExoticS4.Lib.Movie.PuncturedSurface
 import ExoticS4.Lib.Movie.QuadrupleFlagModelChart
 import ExoticS4.Lib.Movie.R3FramedEndpoints
@@ -1446,6 +1449,8 @@ import ExoticS4.Paper.DetectionComparison
 import ExoticS4.Paper.DetectionPageSewing
 import ExoticS4.Paper.DetectionRationalFillings
 import ExoticS4.Paper.EmptyCutSupport
+import ExoticS4.Paper.FramedCapSlide
+import ExoticS4.Paper.GeometricDetectionModules
 import ExoticS4.Paper.Handles.BoundaryDefect
 import ExoticS4.Paper.Handles.BoundaryDensity
 import ExoticS4.Paper.Handles.BoundaryLayer
@@ -1563,6 +1568,7 @@ import ExoticS4.Paper.Manifold.CornerLoops
 import ExoticS4.Paper.Manifold.CornerMeridian
 import ExoticS4.Paper.Manifold.DrilledBarBoundary
 import ExoticS4.Paper.Manifold.DrilledBarExternalStrip
+import ExoticS4.Paper.Manifold.ExceptionalCableStage
 import ExoticS4.Paper.Manifold.ExchangedAEndSlot
 import ExoticS4.Paper.Manifold.ExchangedHoleCoordinates
 import ExoticS4.Paper.Manifold.FiberGeneration
@@ -1758,6 +1764,7 @@ import ExoticS4.Paper.PageEstimate.TestModel
 import ExoticS4.Paper.PageEstimate.TestSupport
 import ExoticS4.Paper.PageEstimate.TranslatedBar
 import ExoticS4.Paper.PageEstimate.UpperTruncation
+import ExoticS4.Paper.PagePlacedEndActions
 import ExoticS4.Paper.PageQuotientComparison
 import ExoticS4.Paper.PageSourceFractions
 import ExoticS4.Paper.PageVacuumCone
@@ -1791,6 +1798,8 @@ import ExoticS4.Paper.PlanarHom.TrackOrder
 import ExoticS4.Paper.PlanarHom.Tracks
 import ExoticS4.Paper.PlanarHom.VertexSplit
 import ExoticS4.Paper.Polygon
+import ExoticS4.Paper.SeamCylinderCuts
+import ExoticS4.Paper.SeamIntegralTransport
 import ExoticS4.Paper.SeamVolumeCap
 import ExoticS4.Paper.SeamVolumeFoam
 import ExoticS4.Paper.SeamVolumeGeometry
@@ -1882,6 +1891,7 @@ import ExoticS4.Spikes.MeridionalLongitude
 import ExoticS4.Spikes.MeridionalReadingKernel
 import ExoticS4.Spikes.MeridionalThroughBraid
 import ExoticS4.Spikes.MixedDotSpecialization
+import ExoticS4.Spikes.PageEndPinTest
 import ExoticS4.Spikes.PantsCuts
 import ExoticS4.Spikes.PlacedRoundingBirth
 import ExoticS4.Spikes.PointedSector
