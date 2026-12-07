@@ -1791,6 +1791,7 @@ import ExoticS4.Paper.Manifold.StationarySlots
 import ExoticS4.Paper.Manifold.StationaryTaper
 import ExoticS4.Paper.Manifold.TableOneHomology
 import ExoticS4.Paper.Manifold.TableOneIndependence
+import ExoticS4.Paper.Manifold.TaperedCableAtlas
 import ExoticS4.Paper.Manifold.TaperedCableTransport
 import ExoticS4.Paper.Manifold.TransportLoops
 import ExoticS4.Paper.Manifold.Twist
