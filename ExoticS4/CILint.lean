@@ -50,6 +50,8 @@ import ExoticS4.Lib.Annular.ExteriorArityComparison
 import ExoticS4.Lib.Annular.FamilyCollarCorrection
 import ExoticS4.Lib.Annular.FiniteFiltration
 import ExoticS4.Lib.Annular.FirstJetPoint
+import ExoticS4.Lib.Annular.FlagFootTransport
+import ExoticS4.Lib.Annular.FlagQuotientAtlas
 import ExoticS4.Lib.Annular.FoamConePair
 import ExoticS4.Lib.Annular.FramedExterior
 import ExoticS4.Lib.Annular.FramedExteriorTransport
@@ -135,6 +137,7 @@ import ExoticS4.Lib.Annular.RepresentedCone
 import ExoticS4.Lib.Annular.RepresentedLabels
 import ExoticS4.Lib.Annular.ResolutionTowers
 import ExoticS4.Lib.Annular.ResolvedMulticurve
+import ExoticS4.Lib.Annular.RotationCycles
 import ExoticS4.Lib.Annular.ShiftedCut
 import ExoticS4.Lib.Annular.ShiftedEnvelope
 import ExoticS4.Lib.Annular.SignedFillingAction
@@ -151,6 +154,8 @@ import ExoticS4.Lib.Annular.VacuumExt
 import ExoticS4.Lib.Annular.VacuumLifts
 import ExoticS4.Lib.Annular.VacuumLowDegree
 import ExoticS4.Lib.Annular.VacuumSections
+import ExoticS4.Lib.Annular.WindingGraph
+import ExoticS4.Lib.Annular.WindingQuotient
 import ExoticS4.Lib.Annular.WireAssembly
 import ExoticS4.Lib.Annular.WirePoint
 import ExoticS4.Lib.ArcGroup.ArcPresentation
@@ -1266,6 +1271,7 @@ import ExoticS4.Lib.Strict.TraceModules
 import ExoticS4.Lib.Strict.TraceNormalization
 import ExoticS4.Lib.Strict.TraceOrbitContraction
 import ExoticS4.Lib.Strict.TracePushforward
+import ExoticS4.Lib.Strict.TraceQuantumSupport
 import ExoticS4.Lib.Strict.TraceQuasiIso
 import ExoticS4.Lib.Strict.TraceShuffle
 import ExoticS4.Lib.Strict.TraceShuffleCoherence
@@ -1420,6 +1426,7 @@ import ExoticS4.Paper.DetectionCapLift
 import ExoticS4.Paper.DetectionComparison
 import ExoticS4.Paper.DetectionPageSewing
 import ExoticS4.Paper.DetectionRationalFillings
+import ExoticS4.Paper.EmptyCutSupport
 import ExoticS4.Paper.Handles.BoundaryDefect
 import ExoticS4.Paper.Handles.BoundaryDensity
 import ExoticS4.Paper.Handles.BoundaryLayer
@@ -1683,6 +1690,7 @@ import ExoticS4.Paper.Manifold.TransportLoops
 import ExoticS4.Paper.Manifold.Twist
 import ExoticS4.Paper.Manifold.TwoHandleBarTransport
 import ExoticS4.Paper.Manifold.UnknotBarMarking
+import ExoticS4.Paper.MarkedDiskWeightOne
 import ExoticS4.Paper.MarkedMeridionalCut
 import ExoticS4.Paper.MarkedSeamVolume
 import ExoticS4.Paper.MatchedPin
