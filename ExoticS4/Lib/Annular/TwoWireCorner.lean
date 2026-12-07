@@ -105,7 +105,8 @@ theorem homotopic_iff (p q : Path x y) : p.Homotopic q ↔
     fun h => ⟨straighten p q h⟩⟩
 
 open Convexity
-local instance : ConvexSpace ℝ (ℂ × ℝ × (Fin 3 → ℝ)) := ConvexSpace.ofModule
+/-- Barycentric combinations in the real coordinates of the lifted chart (F 827–855). -/
+local instance liftedConvexSpace : ConvexSpace ℝ (ℂ × ℝ × (Fin 3 → ℝ)) := ConvexSpace.ofModule
 
 /-- Linear coordinates for the whole tracked pair before passing through the
 three circle coverings (F 822–824, 827–839). -/

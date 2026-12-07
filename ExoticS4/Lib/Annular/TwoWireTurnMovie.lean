@@ -297,7 +297,8 @@ def secondSign : {d : ℝ // d ≠ 0} :=
 RII movie (F 1272–1283). -/
 def remove : Cx.HEquiv (readBigon (P := P) (k := k) secondSign).complex
     (Cx.single FoamCat.swapArcs 0) := by
-  simp only [readBigon, secondSign, initial_signs.2, ite_eq_right (by norm_num : ¬ (0 : ℝ) < -1 / 2)]
+  simp only [readBigon, secondSign, initial_signs.2,
+    ite_eq_right (by norm_num : ¬ (0 : ℝ) < -1 / 2)]
   exact FoamCat.parallelEquiv
 
 open RadialClosure in
