@@ -286,17 +286,18 @@ variable {R k : Type} [CommRing R] [CommRing k] [Algebra k R] [Invertible (2 : R
 /-- Both readings have a positive first crossing. At the second crossing the
 measured determinant selects the corresponding oriented smoothing in the
 parallel bigon chart (F 1272–1283, 1541–1543). -/
-def readBigon (second : ℝ) : Diagram P k Bool :=
-  if 0 < second then TwoWireBraidTest.fullTwist else ReidemeisterDiagram.parallelBigon
+def readBigon (second : {d : ℝ // d ≠ 0}) : Diagram P k Bool :=
+  if 0 < second.val then TwoWireBraidTest.fullTwist else ReidemeisterDiagram.parallelBigon
 
 /-- Measured determinant at the later crossing of the excursion (F 1272–1283). -/
-abbrev secondSign := deriv (horizontal 0) (3 / 4) * depth 0 (3 / 4)
+def secondSign : {d : ℝ // d ≠ 0} :=
+  ⟨deriv (horizontal 0) (3 / 4) * depth 0 (3 / 4), by rw [initial_signs.2]; norm_num⟩
 
 /-- The signed projection of the quadratic excursion reduces by the parallel
 RII movie (F 1272–1283). -/
 def remove : Cx.HEquiv (readBigon (P := P) (k := k) secondSign).complex
     (Cx.single FoamCat.swapArcs 0) := by
-  rw [readBigon, secondSign, initial_signs.2, ite_eq_right (by norm_num)]
+  simp only [readBigon, secondSign, initial_signs.2, ite_eq_right (by norm_num : ¬ (0 : ℝ) < -1 / 2)]
   exact FoamCat.parallelEquiv
 
 open RadialClosure in
@@ -332,10 +333,15 @@ theorem moving_foot_reduction :
 Its cube admits no reduction to any crossingless end (F 822–825, 1541–1543). -/
 theorem circuit_obstruction [Nontrivial R] (X : FoamCat P k Bool) (t : I) (ht : (t : ℝ) = 3 / 4) :
     ¬ Nonempty (Cx.HEquiv (readBigon (P := P) (k := k)
-      (deriv (fun r : ℝ => Real.cos (2 * Real.pi * r)) t * (points (circuit t)).2.im)).complex
+      ⟨deriv (fun r : ℝ => Real.cos (2 * Real.pi * r)) t * (points (circuit t)).2.im, by
+        rw [circuit_crossing_sign t ((circuit_crossings t).mpr (Or.inr ht))]
+        positivity⟩).complex
         (Cx.single X 0)) := by
-  rw [readBigon, circuit_crossing_sign t ((circuit_crossings t).mpr (Or.inr ht)),
-    ite_eq_left (by positivity)]
+  have sign : 0 < deriv (fun r : ℝ => Real.cos (2 * Real.pi * r)) t * (points (circuit t)).2.im :=
+    by
+      rw [circuit_crossing_sign t ((circuit_crossings t).mpr (Or.inr ht))]
+      positivity
+  simp only [readBigon, ite_eq_left sign]
   exact TwoWireBraidTest.no_flat_reduction X
 
 end ExoticS4.Annular.TwoWireTurnMovie
