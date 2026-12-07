@@ -64,7 +64,8 @@ section Glue
 
 variable {V H Z : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace H]
   [TopologicalSpace Z] [ChartedSpace H Z] {J : ModelWithCorners ℝ V H}
-  {n : ℕ} (U : Fin n → TopologicalSpace.Opens Z) (sep : Pairwise fun i j ↦ Disjoint (U i : Set Z) (U j))
+  {n : ℕ} (U : Fin n → TopologicalSpace.Opens Z)
+  (sep : Pairwise fun i j ↦ Disjoint (U i : Set Z) (U j))
   (φ : ∀ i, U i ≃ₘ⟮J, J⟯ U i)
 
 /-- Apply the unique collar map at a point covered by disjoint collars. -/
@@ -88,8 +89,8 @@ private theorem glue_off (x : Z) (h : ∀ i, x ∉ U i) : glue U φ x = x := by
   simp [glue, not_exists.mpr h]
 
 include sep in
-private theorem glue_smooth {C : Fin n → Set Z} (closed : ∀ i, IsClosed (C i)) (sub : ∀ i, C i ⊆ U i)
-    (fixed : ∀ i (x : U i), x.val ∉ C i → φ i x = x) :
+private theorem glue_smooth {C : Fin n → Set Z} (closed : ∀ i, IsClosed (C i))
+    (sub : ∀ i, C i ⊆ U i) (fixed : ∀ i (x : U i), x.val ∉ C i → φ i x = x) :
     ContMDiff J J ∞ (glue U φ) := by
   classical
   intro x
@@ -126,8 +127,8 @@ private theorem glue_inverse (x : Z) :
 /-- Extend all collar diffeomorphisms by identity simultaneously. Closed
 supports in the ambient space make the resulting diffeomorphism smooth
 across every interface with the ordinary part of the complement. -/
-def glueDiffeomorph {C : Fin n → Set Z} (closed : ∀ i, IsClosed (C i)) (sub : ∀ i, C i ⊆ U i)
-    (fixed : ∀ i (x : U i), x.val ∉ C i → φ i x = x) : Z ≃ₘ⟮J, J⟯ Z where
+def glueDiffeomorph {C : Fin n → Set Z} (closed : ∀ i, IsClosed (C i))
+    (sub : ∀ i, C i ⊆ U i) (fixed : ∀ i (x : U i), x.val ∉ C i → φ i x = x) : Z ≃ₘ⟮J, J⟯ Z where
   toFun := glue U φ
   invFun := glue U (fun i ↦ (φ i).symm)
   left_inv := by exact glue_inverse U sep φ
@@ -146,7 +147,8 @@ local instance : Fact (Module.finrank ℝ E = 2 + 1) := ⟨by simp⟩
 
 variable {V H Z : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace H]
   [TopologicalSpace Z] [T2Space Z] [ChartedSpace H Z] {J : ModelWithCorners ℝ V H}
-  {n : ℕ} (U : Fin n → TopologicalSpace.Opens Z) (sep : Pairwise fun i j ↦ Disjoint (U i : Set Z) (U j))
+  {n : ℕ} (U : Fin n → TopologicalSpace.Opens Z)
+  (sep : Pairwise fun i j ↦ Disjoint (U i : Set Z) (U j))
   (collar : ∀ i, Y ≃ₘ⟮JY, J⟯ U i)
   {a c b d : Fin n → ℝ} (hd : ∀ i, d i ≤ a i) (hac : ∀ i, a i < c i) (hcb : ∀ i, c i < b i)
 
@@ -184,15 +186,13 @@ theorem attachment_collar (i : Fin n) (y : Y) :
     φ (collar i y).val = (collar i (radius (hd i) (hcb i) y.1, y.2)).val := by
   exact (glue_on U sep _ i (collar i y)).trans (by simp [shell, Prod.map])
 
-/-- The physical part outside the collars stays fixed, including its tangent
-map on any protected bank outside the closed shell supports. -/
-theorem attachment_off {x : Z} (hx : ∀ i, x ∉ U i) : ⇑φ =ᶠ[𝓝 x] id := by
+/-- Both the map and its derivative equal the identity locally off the
+finite union of compact shell boxes. -/
+theorem attachment_off_support {x : Z}
+    (out : x ∉ ⋃ i, shellSupport U collar (b := b) (d := d) i) : ⇑φ =ᶠ[𝓝 x] id := by
   let C := shellSupport U collar (b := b) (d := d)
   have closed (i : Fin n) : IsClosed (C i) := ((isCompact_Icc.prod
     (isCompact_univ (X := S))).image (continuous_subtypeVal.comp (collar i).continuous)).isClosed
-  have out : x ∉ ⋃ i, C i := fun h ↦ by
-    obtain ⟨i, y, _, he⟩ := mem_iUnion.mp h
-    exact hx i (he ▸ (collar i y).property)
   filter_upwards [(isClosed_iUnion_of_finite closed).isOpen_compl.mem_nhds out] with z hz
   by_cases h : ∃ i, z ∈ U i
   · obtain ⟨i, hi⟩ := h
@@ -204,32 +204,63 @@ theorem attachment_off {x : Z} (hx : ∀ i, x ∉ U i) : ⇑φ =ᶠ[𝓝 x] id :
       rw [attachment_collar, radius_fixed (hd i) (hac i) (hcb i) _ hr])
   · exact glue_off U _ z (not_exists.mp h)
 
+/-- A protected physical bank has stationary germs in the whole complement. -/
+theorem attachment_off {x : Z} (hx : ∀ i, x ∉ U i) : ⇑φ =ᶠ[𝓝 x] id := by
+  apply attachment_off_support
+  intro h
+  obtain ⟨i, y, _, he⟩ := mem_iUnion.mp h
+  exact hx i (he ▸ (collar i y).property)
+
 /-- A change of whole-complement presentation commuting with the labelled
-radial coordinates and any fixed angular changes commutes with attachment
-on every point of the complement, including between the charts. -/
+radial coordinates up to a fixed angular change on each compact doubled
+shell box commutes with attachment on every point of the complement. -/
 theorem attachment_natural {Z' : Type*} [TopologicalSpace Z'] [T2Space Z'] [ChartedSpace H Z']
     (U' : Fin n → TopologicalSpace.Opens Z')
     (sep' : Pairwise fun i j ↦ Disjoint (U' i : Set Z') (U' j))
     (collar' : ∀ i, Y ≃ₘ⟮JY, J⟯ U' i) (e : Z ≃ₘ⟮J, J⟯ Z')
     (g : Fin n → S ≃ S)
-    (eqn : ∀ i (r : ℝ) (u : S), e (collar i (r, u)).val = (collar' i (r, g i u)).val)
+    (eqn : ∀ i r, r ∈ Icc (d i - 2) (b i) → ∀ u : S,
+      e (collar i (r, u)).val = (collar' i (r, g i u)).val)
     (x : Z) :
     e (φ x) = attachment U' sep' collar' hd hac hcb (e x) := by
   classical
-  by_cases h : ∃ i, x ∈ U i
-  · obtain ⟨i, hi⟩ := h
-    let y := (collar i).symm ⟨x, hi⟩
-    have orig : (collar i y).val = x := congrArg Subtype.val ((collar i).apply_symm_apply ⟨x, hi⟩)
-    rw [← orig, attachment_collar, eqn i y.1 y.2, attachment_collar, eqn]
-  · have out (i : Fin n) : e x ∉ U' i := fun hi ↦ by
-      let y := (collar' i).symm ⟨e x, hi⟩
-      have eq : (collar' i y).val = e x := congrArg Subtype.val ((collar' i).apply_symm_apply _)
-      have pre : e (collar i (y.1, (g i).symm y.2)).val = e x := by
-        rw [eqn, (g i).apply_symm_apply]
-        exact eq
-      exact h ⟨i, (e.injective pre) ▸ (collar i _).property⟩
-    exact (congrArg e ((attachment_off U sep collar hd hac hcb (not_exists.mp h)).eq_of_nhds)).trans
-      ((attachment_off U' sep' collar' hd hac hcb out).eq_of_nhds).symm
+  by_cases hit : x ∈ ⋃ i, shellSupport U collar (b := b) (d := d) i
+  · obtain ⟨i, y, hy, rfl⟩ := mem_iUnion.mp hit
+    let ρ := radius (hd i) (hcb i)
+    have hr : ρ y.1 ∈ Icc (d i - 2) (b i) := by
+      by_contra out
+      have back : ρ (ρ y.1) = ρ y.1 := radius_fixed (hd i) (hac i) (hcb i) _ out
+      exact out ((ρ.injective back).symm ▸ hy.1)
+    rw [attachment_collar, eqn i y.1 hy.1 y.2, attachment_collar, eqn i _ hr]
+  · have out : e x ∉ ⋃ i, shellSupport U' collar' (b := b) (d := d) i := by
+      intro h
+      obtain ⟨i, y, hy, he⟩ := mem_iUnion.mp h
+      have eq := eqn i y.1 hy.1 ((g i).symm y.2)
+      rw [(g i).apply_symm_apply] at eq
+      exact hit (mem_iUnion.mpr ⟨i, (y.1, (g i).symm y.2), ⟨hy.1, mem_univ _⟩,
+        e.injective (eq.trans he)⟩)
+    exact (congrArg e ((attachment_off_support U sep collar hd hac hcb hit).eq_of_nhds)).trans
+      ((attachment_off_support U' sep' collar' hd hac hcb out).eq_of_nhds).symm
+
+/-- Compatibility on the compact doubled shell boxes transports the complete
+tangent representatives as well as the underlying tangle. -/
+theorem tangent_natural {Z' : Type*} [TopologicalSpace Z'] [T2Space Z'] [ChartedSpace H Z']
+    (U' : Fin n → TopologicalSpace.Opens Z')
+    (sep' : Pairwise fun i j ↦ Disjoint (U' i : Set Z') (U' j))
+    (collar' : ∀ i, Y ≃ₘ⟮JY, J⟯ U' i) (e : Z ≃ₘ⟮J, J⟯ Z') (g : Fin n → S ≃ S)
+    (eqn : ∀ i r, r ∈ Icc (d i - 2) (b i) → ∀ u : S,
+      e (collar i (r, u)).val = (collar' i (r, g i u)).val)
+    (v : TangentBundle J Z) :
+    tangentMap J J e (tangentMap J J φ v) =
+      tangentMap J J (attachment U' sep' collar' hd hac hcb) (tangentMap J J e v) := by
+  let ψ := attachment U' sep' collar' hd hac hcb
+  have comm : e ∘ φ = ψ ∘ e := funext
+    (attachment_natural U sep collar hd hac hcb U' sep' collar' e g eqn)
+  exact ((tangentMap_comp_at (f := φ) (g := e) v (e.mdifferentiable (by simp) _)
+    ((φ).mdifferentiable (by simp) _)).symm.trans
+    (congrArg (fun f ↦ tangentMap J J f v) comm)).trans
+      (tangentMap_comp_at (f := e) (g := ψ) v (ψ.mdifferentiable (by simp) _)
+        (e.mdifferentiable (by simp) _))
 
 /-- The retained part of a fixed physical region after imposing every input
 wall; points outside all collar charts are included without an input test. -/
@@ -257,6 +288,59 @@ private theorem radius_tests (i : Fin n) (r : ℝ) :
   have m : StrictMono (radius (hd i) (hcb i)) := ml'.comp (mono _ _ _ _ (hd i) (hcb i))
   exact ⟨(congrArg (fun x ↦ x ≤ radius (hd i) (hcb i) r) ha).symm.to_iff.trans m.le_iff_le,
     (congrArg (fun x ↦ radius (hd i) (hcb i) r = x) ha).symm.to_iff.trans m.injective.eq_iff⟩
+
+private theorem fixed_outside_shells (x : Z) (R : Set Z) (hx : x ∈ retained U collar R a)
+    (off : ∀ i (y : Y), y.1 ∈ Icc (a i) (b i) → (collar i y).val ≠ x) : φ x = x := by
+  classical
+  by_cases hit : ∃ i, x ∈ U i
+  · obtain ⟨i, hi⟩ := hit
+    let y := (collar i).symm ⟨x, hi⟩
+    have eqn : (collar i y).val = x := congrArg Subtype.val ((collar i).apply_symm_apply ⟨x, hi⟩)
+    have lower : a i ≤ y.1 := le_of_not_gt fun h ↦ hx.2 (mem_iUnion.mpr ⟨i, y, h, eqn⟩)
+    have upper : b i ≤ y.1 := le_of_not_ge fun h ↦ off i y ⟨lower, h⟩ eqn
+    exact (congrArg φ eqn).symm.trans ((attachment_collar U sep collar hd hac hcb i y).trans (by
+      rw [radius_eq (hd i) (hac i) (hcb i) _ lower, productRadius_outer _ _ upper]
+      exact eqn))
+  · exact (attachment_off U sep collar hd hac hcb (not_exists.mp hit)).eq_of_nhds
+
+/-- F 388–393, 397–398. For a common retained point it is enough for two
+presentations to agree on the *finite physical shells*. Their negative doubles,
+outer collars and ordinary charts may be chosen independently. This is the
+overlap identity after selecting shells within straightened product germs. -/
+theorem attachment_natural_on_shells {Z' : Type*} [TopologicalSpace Z'] [T2Space Z']
+    [ChartedSpace H Z'] (U' : Fin n → TopologicalSpace.Opens Z')
+    (sep' : Pairwise fun i j ↦ Disjoint (U' i : Set Z') (U' j))
+    (collar' : ∀ i, Y ≃ₘ⟮JY, J⟯ U' i) (e : Z ≃ₘ⟮J, J⟯ Z') (g : Fin n → S ≃ S)
+    (eqn : ∀ i r, r ∈ Icc (d i) (b i) → ∀ u : S,
+      e (collar i (r, u)).val = (collar' i (r, g i u)).val)
+    (R : Set Z) (R' : Set Z') (x : Z) (hx : x ∈ retained U collar R a)
+    (he : e x ∈ retained U' collar' R' a) :
+    e (φ x) = attachment U' sep' collar' hd hac hcb (e x) := by
+  classical
+  by_cases hit : ∃ (i : Fin n) (y : Y), y.1 ∈ Icc (a i) (b i) ∧ (collar i y).val = x
+  · obtain ⟨i, y, hy, rfl⟩ := hit
+    let ρ := radius (hd i) (hcb i)
+    have wall : d i ≤ ρ y.1 := (radius_tests hd hac hcb i _).1.mpr hy.1
+    have upper : ρ y.1 ≤ b i := by
+      have mono : StrictMono (productRadius (hd i) (hcb i)) := by
+        intro u v huv
+        simpa only [productRadius, radiusDiffeomorph_apply] using
+          strictMono_moveRadius (a := c i) (d := c i - (a i - d i)) (by linarith [hd i])
+            (hcb i) huv
+      exact (radius_eq (hd i) (hac i) (hcb i) _ hy.1).le.trans
+        ((mono.monotone hy.2).trans (productRadius_outer (hd i) (hcb i) le_rfl).le)
+    rw [attachment_collar, eqn i y.1 ⟨(hd i).trans hy.1, hy.2⟩ y.2, attachment_collar,
+      eqn i _ ⟨wall, upper⟩]
+  · have off (i : Fin n) (y : Y) (hy : y.1 ∈ Icc (a i) (b i)) :
+        (collar i y).val ≠ x := fun h ↦ hit ⟨i, y, hy, h⟩
+    have off' (i : Fin n) (y : Y) (hy : y.1 ∈ Icc (a i) (b i)) :
+        (collar' i y).val ≠ e x := by
+      intro h
+      have eq := eqn i y.1 ⟨(hd i).trans hy.1, hy.2⟩ ((g i).symm y.2)
+      rw [(g i).apply_symm_apply] at eq
+      exact off i (y.1, (g i).symm y.2) hy (e.injective (eq.trans h))
+    exact (congrArg e (fixed_outside_shells U sep collar hd hac hcb x R hx off)).trans
+      (fixed_outside_shells U' sep' collar' hd hac hcb _ R' he off').symm
 
 private theorem chart_test (i : Fin n) (P Q : ℝ → Prop)
     (ok : ∀ r, Q (radius (hd i) (hcb i) r) ↔ P r) (x : Z) :
@@ -288,7 +372,8 @@ theorem retained_iff (R : Set Z) (inside : ∀ i, (U i : Set Z) ⊆ R) (x : Z) :
   refine and_congr region (not_congr ?_)
   simp only [mem_iUnion]
   exact exists_congr fun i ↦ chart_test U sep collar hd hac hcb i (· < a i) (· < d i)
-    (fun r ↦ lt_iff_not_ge.trans ((not_congr (radius_tests hd hac hcb i r).1).trans lt_iff_not_ge.symm)) x
+    (fun r ↦ lt_iff_not_ge.trans
+      ((not_congr (radius_tests hd hac hcb i r).1).trans lt_iff_not_ge.symm)) x
 
 /-- Fixed physical banks and all the input boundary spheres satisfy the exact
 bank test before and after shell attachment. -/
@@ -311,7 +396,8 @@ def inputMark (i : Fin n) (u : S) (v : Fin 2 → TangentSpace (𝓡 2) u) (r : �
   let k := inclusion U collar i
   let m := polarMarkings (fun _ : Unit ↦ u) (fun _ ↦ v) r
   { ray := fun j ↦ k.comp (m.ray j)
-    frame := fun j l ↦ ContMDiffMap.comp (⟨tangentMap JY J k, k.contMDiff.contMDiff_tangentMap (by simp)⟩ :
+    frame := fun j l ↦ ContMDiffMap.comp
+      (⟨tangentMap JY J k, k.contMDiff.contMDiff_tangentMap (by simp)⟩ :
       C^∞⟮(JY).tangent, TangentBundle JY Y; J.tangent, TangentBundle J Z⟯) (m.frame j l)
     frame_base := fun j l t ↦ congrArg k (m.frame_base j l t) }
 
@@ -358,6 +444,7 @@ def Port.mark (q : Port U J) (r : Fin n → ℝ) : TargetCollars J Z Unit :=
   | .fixed m _ => m
   | .input i u v => inputMark U collar i u v (r i)
 
+omit [FiniteDimensional ℝ V] in
 /-- All input and physical markings transport with their normal representatives. -/
 theorem Port.carries (q : Port U J) : CarriesCollars φ (q.mark U collar a) (q.mark U collar d) := by
   cases q with
@@ -392,16 +479,20 @@ variable {L M : Type*} [TopologicalSpace L] {I : ModelWithCorners ℝ ℝ L}
 /-- F 388–398. Attach all labelled shells, including through radius zero,
 to the entire parametrized framed tangle, with its physical banks fixed. -/
 def parametrized :
-    FramedExterior source (markings U collar ports a) (retained U collar R a) (banks U collar K a) ≃ₜ
-    FramedExterior source (markings U collar ports d) (retained U collar R d) (banks U collar K d) :=
+    FramedExterior source (markings U collar ports a)
+      (retained U collar R a) (banks U collar K a) ≃ₜ
+    FramedExterior source (markings U collar ports d)
+      (retained U collar R d) (banks U collar K d) :=
   framedExteriorHomeomorph φ (fun j ↦ (ports j).carries U sep collar hd hac hcb ())
     (retained_iff U sep collar hd hac hcb R inside) (banks_iff U sep collar hd hac hcb K clear)
 
 /-- F 388–398. The whole-complement shell map on geometric framed tangles,
 with the quotient topology and arbitrary incidence with the input collars. -/
 def geometric :
-    GeometricFramedExterior source (markings U collar ports a) (retained U collar R a) (banks U collar K a) ≃ₜ
-    GeometricFramedExterior source (markings U collar ports d) (retained U collar R d) (banks U collar K d) :=
+    GeometricFramedExterior source (markings U collar ports a)
+      (retained U collar R a) (banks U collar K a) ≃ₜ
+    GeometricFramedExterior source (markings U collar ports d)
+      (retained U collar R d) (banks U collar K d) :=
   geometricExteriorHomeomorph φ (fun j ↦ (ports j).carries U sep collar hd hac hcb ())
     (retained_iff U sep collar hd hac hcb R inside) (banks_iff U sep collar hd hac hcb K clear)
 
