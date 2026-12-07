@@ -2,6 +2,7 @@ module
 
 public import ExoticS4.Lib.Annular.VacuumSections
 public import ExoticS4.Paper.MarkedDiskWeightOne
+public import ExoticS4.Paper.SeamCylinderCuts
 
 /-!
 # The degree-two coefficient of a specified annular arrow
@@ -100,5 +101,28 @@ theorem DefectRealization.mono_markedAdjoint
     Mono inc ∧ split.hom ≫ biprod.snd ≫ inc = dot :=
   adjoint_of_marked_dot split empty _ (fun h =>
     detected ((D.markedCoefficient_zero_iff j V finite triangle f).mp h))
+
+/-- Compute the adjoint inclusion for the actual signed disk cylinder after
+placement on the finite test. A reading that vanishes on classical unit maps
+can detect the ordinary labelled ball. The equality fixes the coefficient of
+the signed movie, including its cylinder shift (X 4454–4464, 4731–4745). -/
+theorem DefectRealization.mono_of_disk_reading
+    {boundary : M ⟶ D.coordinates.unit⟦(1 : ℤ)⟧}
+    (triangle : Triangle.mk D.defectUnit j boundary ∈ distTriang _)
+    {scalar adj : D.coordinates.Rep} [Simple adj] (split : V ≅ scalar ⊞ adj)
+    (empty : Subsingleton (scalar ⟶ (homologyFunctor _ 2).obj M))
+    {G : DerivedGluingTheory k} {U : Type} [AddCommGroup U] [Module k U]
+    (cut : SeamVolume.DiskCut G U) (place : U → (D.L.obj test ⟶ C.derivedRepresentable one))
+    (read : (D.L.obj test ⟶ C.derivedRepresentable one) → k)
+    (classical_zero : ∀ g, read (D.unitComparison test g) = 0)
+    (detected : read (place cut.ordinary) ≠ 0) :
+    let dot := D.markedCoefficient j V finite (place cut.signed)
+    let inc := biprod.inr ≫ split.inv ≫ dot
+    Mono inc ∧ split.hom ≫ biprod.snd ≫ inc = dot := by
+  apply D.mono_markedAdjoint j V finite triangle split empty
+  rintro ⟨g, hg⟩
+  apply detected
+  rw [← cut.signed_eq_ordinary, ← hg]
+  exact classical_zero g
 
 end ExoticS4.Annular

@@ -107,7 +107,10 @@ line preserves both object calculations and changes this arrow. On the
 projective atlas, a quotient $l:V_A\to Q$ evaluates the section of $v$ as
 $l(v)$. For $g\in GL_2(A)$ the transported quotient is $l g^{-1}$, which
 evaluates $gv$ as $l(v)$. This proves pointwise equivariance of the quotient
-evaluation. It does not compare its chosen movie with the crossing quotient.
+evaluation over each test algebra, also when the target line changes frame.
+The atlas identification on global sections is independent of the wire basis.
+[Quotient section and its evaluation](../../ExoticS4/Lib/Annular/FlagQuotientAtlas.lean)
+The identification with the crossing quotient movie is still required.
 The signed disk hypothesis in C9 supplies one marked gluing theory. Its
 restriction supplies neither an annular reconstruction functor nor this
 comparison of natural transformations.
@@ -177,6 +180,11 @@ rotation-weight-one kernels. For a split two-strand test with simple adjoint,
 a class outside that image and the empty-summand vanishing produce a monic
 adjoint component recovering the given coefficient. The absence of a
 geometric dot-to-test comparison prevents evaluating this criterion on the
-actual rounded dot. Arc-rationality of the inclusion alone also gives no
+actual rounded dot. For a marked horizontal disk cut, the signed cylinder
+computes its ordinary labelled value by the disk theorem of #1094. A reading
+of that ordinary value which kills the classical unit and is nonzero on the
+dot therefore constructs the inclusion for the signed movie on the very same
+test. The outstanding identification concerns this exterior placement and
+its reading. Arc-rationality of the inclusion alone also gives no
 exhaustion of the weight-one coefficient.
 [Marked edge map](../../ExoticS4/Paper/MarkedDotCoefficient.lean)
