@@ -139,6 +139,7 @@ import ExoticS4.Lib.Annular.RationalTensor
 import ExoticS4.Lib.Annular.RealizationProjection
 import ExoticS4.Lib.Annular.ReducedBand
 import ExoticS4.Lib.Annular.ReducedRecut
+import ExoticS4.Lib.Annular.ReflectedMeridian
 import ExoticS4.Lib.Annular.RelativeChains
 import ExoticS4.Lib.Annular.RelativeShellPresentation
 import ExoticS4.Lib.Annular.RepresentedCone
@@ -146,6 +147,7 @@ import ExoticS4.Lib.Annular.RepresentedLabels
 import ExoticS4.Lib.Annular.ResolutionTowers
 import ExoticS4.Lib.Annular.ResolvedMulticurve
 import ExoticS4.Lib.Annular.RotationCycles
+import ExoticS4.Lib.Annular.RotationResolution
 import ExoticS4.Lib.Annular.ShiftedCut
 import ExoticS4.Lib.Annular.ShiftedEnvelope
 import ExoticS4.Lib.Annular.SignedFillingAction
@@ -1713,6 +1715,7 @@ import ExoticS4.Paper.Manifold.Twist
 import ExoticS4.Paper.Manifold.TwoHandleBarTransport
 import ExoticS4.Paper.Manifold.UnknotBarMarking
 import ExoticS4.Paper.MarkedDiskWeightOne
+import ExoticS4.Paper.MarkedDotCoefficient
 import ExoticS4.Paper.MarkedMeridionalCut
 import ExoticS4.Paper.MarkedSeamVolume
 import ExoticS4.Paper.MatchedPin
