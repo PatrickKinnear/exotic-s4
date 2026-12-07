@@ -123,6 +123,12 @@ theorem chart_centre (b : Circle) :
   simp only [chart, point, radius_level]
   norm_num [planar, shell, tip, level, movieTime]
 
+/-- Sliding on the physical diameter changes the centre angle by that
+angular displacement (F 313–324, 378–385). -/
+theorem chart_diameter (b : Circle) (x : Across) :
+    chart b (x,tip,tip) = chart (b * Circle.exp x) (tip,tip,tip) := by
+  simp [chart, planar, tip]
+
 /-- A repeated pair on the physical sheet remembers its unique point
 continuously, even at a cup tip (F 378–385, 447–454). -/
 def repeatPoint : ↥annulus.carrier ≃ₜ (sheetPair 2).snd :=
