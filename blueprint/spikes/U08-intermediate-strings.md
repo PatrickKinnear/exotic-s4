@@ -71,7 +71,11 @@ the last two. In the overlap the once-dotted sphere evaluates to the identity; t
 two dots can be taken near $-\pi/2$ and composed in a smaller chart. This example
 obstructs keeping the four *specified* charts and using a common level. Independent
 shrinking removes the obstruction. F 386–398 explicitly allows such shrinking.
-[Four successive supports](../../ExoticS4/Paper/Manifold/PantsCuffCutLevels.lean)
+For a finite diagram already reduced to infinitesimal inputs, the earlier common-level
+theorem applies when each stage has open dense good levels: their finite intersection
+meets every open collar interval. The separate-edge theorem below needs only an open
+cover. [Four successive supports](../../ExoticS4/Paper/Manifold/PantsCuffCutLevels.lean)
+· [Common regular levels after shrinking](../../ExoticS4/Lib/Annular/MeridionalRefinement.lean)
 
 For a simplicial space of strings and an open cover of its arrow space, choose a cut
 on each edge $[1]\to[n]$, including the long edges and identities. The condition that a
