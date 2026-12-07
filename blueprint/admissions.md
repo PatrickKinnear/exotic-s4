@@ -236,3 +236,9 @@ These are textbook theorem statements with admitted proofs in [`ExoticS4.Externa
 | `exists_morseCriticalValueCrossings` | F 587–601 | Cerf (1970), I §§3.1–3.2, and Wall, Theorem 4.6.1 | Scalar heights in S3-01d | standard, to be discharged |
 
 Regenerate with the [admission audit commands](../scripts/README.md#headline-admission-audit).
+
+## Standard surface capping
+
+| Declaration | Textbook statement | Paper caller | Status |
+| --- | --- | --- | --- |
+| [`ExoticS4.External.DiffTop.exists_cappedSurface_withPunctureBijection`](../ExoticS4/External/DiffTopSurfaceCapping.lean#L27) | J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 9.29 (attaching smooth manifolds along their boundaries), applied to one disk per boundary circle | F 1294–1306, Euler weights in Ren–Willis Prop. 2.8(5) | standard, to be discharged |
