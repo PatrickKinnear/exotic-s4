@@ -1545,6 +1545,8 @@ import ExoticS4.Paper.Manifold.BarTwelveGlobalTransport
 import ExoticS4.Paper.Manifold.BarVanKampen
 import ExoticS4.Paper.Manifold.BarVanKampenCollapse
 import ExoticS4.Paper.Manifold.BarZeroThreeCollars
+import ExoticS4.Paper.Manifold.BarZeroThreeCorePair
+import ExoticS4.Paper.Manifold.BarZeroThreeSeparation
 import ExoticS4.Paper.Manifold.BaseEndSeams
 import ExoticS4.Paper.Manifold.Bundle
 import ExoticS4.Paper.Manifold.BundleBaseLoops
