@@ -546,8 +546,11 @@ import ExoticS4.Lib.Gluing.MarkedDiskTurn
 import ExoticS4.Lib.Gluing.MarkedExcision
 import ExoticS4.Lib.Gluing.MarkedExcisionReading
 import ExoticS4.Lib.Gluing.MixedWidth
+import ExoticS4.Lib.Gluing.OmittedBandLongitude
 import ExoticS4.Lib.Gluing.OmittedDisk
+import ExoticS4.Lib.Gluing.OmittedDiskCylinder
 import ExoticS4.Lib.Gluing.OmittedDiskLift
+import ExoticS4.Lib.Gluing.OmittedDiskPlacement
 import ExoticS4.Lib.Gluing.OmittedDiskSigns
 import ExoticS4.Lib.Gluing.PageEndSlide
 import ExoticS4.Lib.Gluing.PositiveBank
