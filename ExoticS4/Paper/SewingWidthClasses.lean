@@ -2,7 +2,7 @@ module
 
 public import ExoticS4.Paper.SewingWidthSupport
 public import ExoticS4.Lib.Homological.DGCat.WidthLocalizing
-public import ExoticS4.Lib.Homological.DGCat.RelativeStringClasses
+public import ExoticS4.Lib.Homological.DGCat.RelativeStringAction
 
 /-!
 # The word model and fixed-string classes at a marked width step
@@ -147,5 +147,31 @@ def SignedWidthStrings.ofVertexActions {site : S.WidthSite} (surj : Function.Sur
     let ⟨x, hx⟩ := V.generators (ρ.obj (s (Fin.last i)))
     let width := new_of_fixedStringClasses V ρ hρ s hs x hx.symm
     ⟨Fin.last i, x, width, hx.symm, read i s hs x width hx.symm⟩
+
+/-- Read the four placed faces on the actual fixed-string group using one
+action on the incident right cap. Cap equations are tested on vertex
+cohomology, and the shifted inverse is compared on cap chains before
+passage through the derived balances (X 2235–2243, F 3022–3033). -/
+def SignedStringAt.ofCapAction {i : ℕ} (s : Fin (i + 1) → symbols.Obj)
+    {x : S.localized.Obj} {site : S.WidthSite} {A : Type} [CommRing A]
+    (Z : RelativeString.EvenCapSymbols M A) (faces : SignedFourFaces E B x A)
+    (ext : ∀ r ∈ faces.exterior.ideal, ∀ c μ, ∃ d : ℕ,
+      (mapTotalH (Z.act c r) (fun y => (Z.chain r c y).symm) ^ d) μ = 0)
+    (pages : ∀ j, ∀ r ∈ (faces.page j).ideal, ∀ c μ, ∃ d : ℕ,
+      (mapTotalH (Z.act c r) (fun y => (Z.chain r c y).symm) ^ d) μ = 0)
+    (inverse : A) (shifted : ∀ c, Z.act c (faces.collar site (-(S.widthTuple x site : ℤ)) *
+      inverse - 1) = 0)
+    (pin : ∀ q : PrimeSpectrum A, faces.exterior.ideal ≤ q.asIdeal →
+      (∀ j, (faces.page j).ideal ≤ q.asIdeal) → ∀ e : ℤ, e < 0 → faces.collar site e ∈ q.asIdeal) :
+    letI := Z.stringModule ρ L hρ i ((RelativeString.tupleEquiv i).symm s)
+    SignedStringAt x site A (ModuleCat.of A (fixedStringClasses V ρ hρ s)) E B :=
+  let t := (RelativeString.tupleEquiv i).symm s
+  letI := Z.stringModule ρ L hρ i t
+  { faces := faces
+    exterior := fun r hr z => Z.torsion_onString ρ L hρ i t r (ext r hr) z
+    pages := fun j r hr z => Z.torsion_onString ρ L hρ i t r (pages j r hr) z
+    inverse := inverse
+    inverseAction := fun z => LinearMap.congr_fun (Z.zero_onString ρ L hρ i t shifted) z
+    regular := pin }
 
 end ExoticS4.MarkedInitialSewing

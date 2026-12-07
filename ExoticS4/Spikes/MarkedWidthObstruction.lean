@@ -1,6 +1,6 @@
 module
 
-public import ExoticS4.Paper.SewingWidth
+public import ExoticS4.Paper.SewingWidthSupport
 public import ExoticS4.Lib.Homological.DGCat.WidthCounit
 
 /-!
@@ -124,5 +124,39 @@ theorem testSewing_cofiber_support_nonempty (S : MarkedInitialSewing Y P) (a : S
     testSewing_not_quasiIso S a ha (B.zeroIncl.quasiIso_of_acyclic_cone fun ξ =>
       (J.representableConeComparison_quasiIso B.neg a).1
         (((Module.support_eq_empty_iff (R := k)).mp h).elim (q.mapH ξ) (q.mapH 0)))
+
+/-- At an occupied successor tuple of the countermodel the two extended
+caps have nonvanishing derived pairing in *every* geometric width quotient.
+The failure at X 2238–2244 survives choosing the dg quotient. -/
+theorem exists_occupied_nonacyclic_quotients (S : MarkedInitialSewing Y P) (a : S.localized.Obj)
+    (ha : ¬ S.Zero a) :
+    let B := testSewing S a
+    ∃ n, (∃ x, B.widthIndex x = n + 1) ∧
+      ∀ V : B.GeometricWidthQuotient n, ¬ (barTensor V.pos V.neg).Acyclic := by
+  let B := testSewing S a
+  have bad : ∃ n : ℕ, ¬ (fullBarMap B.pos B.neg (P := fun x => B.widthIndex x ≤ n)
+      (Q := fun x => B.widthIndex x ≤ n+1) (fun _ h => h.trans (Nat.le_succ n))).QuasiIso := by
+    by_contra! h
+    exact testSewing_not_quasiIso S a ha (B.zeroIncl_quasiIso_of_tupleSteps h)
+  obtain ⟨n, fails⟩ := bad
+  refine ⟨n, ?_, fun V h => fails (V.step_quasiIso h)⟩
+  by_contra! missing
+  exact fails (fullBarMap_quasiIso_of_iff _ _ _ fun x =>
+    ⟨fun h => h.trans (Nat.le_succ n), fun h => Nat.le_of_lt_succ (lt_of_le_of_ne h (missing x))⟩)
+
+/-- No positive site at this tuple can carry all four signed readings and
+the matched-prime comparison, for any collar theories or quotient model.
+The quantifiers isolate the obstruction inside the marked interface (X 2233–2244). -/
+theorem exists_occupied_without_signed_strings (S : MarkedInitialSewing Y P) (a : S.localized.Obj)
+    (ha : ¬ S.Zero a) :
+    let B := testSewing S a
+    ∃ n x, B.widthIndex x = n + 1 ∧ ∀ (i : B.WidthSite), 0 < B.widthTuple x i →
+      ∀ (V : B.GeometricWidthQuotient n) (E : SweepTheory k F Y)
+        (pages : ∀ j, SweepTheory k (P.face j) (P.geometry j)),
+        IsEmpty (MarkedInitialSewing.SignedWidthStrings V i E pages) := by
+  let B := testSewing S a
+  obtain ⟨n, ⟨x,hx⟩, bad⟩ := exists_occupied_nonacyclic_quotients S a ha
+  exact ⟨n, x, hx, fun i pos V _ _ => ⟨fun signed => bad V (signed.acyclic (fun y hy =>
+    (congrFun (B.widthTuple_eq_of_widthIndex_eq (hy.trans hx.symm)) i).symm ▸ pos))⟩⟩
 
 end ExoticS4.Spikes.MarkedWidthObstruction

@@ -28,12 +28,14 @@ set_option backward.isDefEq.respectTransparency.types false
 
 variable {k : Type} [CommRing k] {C D E : DGCat k}
 
-private def splitConeContraction {A B : GComplex k} (f : GComplex.Hom A B)
+/-- The cone homotopy from a split deformation retraction. -/
+def splitConeContraction {A B : GComplex k} (f : GComplex.Hom A B)
     (s : GComplex.Hom B A) (K : A.V →ₗ[k] A.V) :
     (GComplex.cone f).V →ₗ[k] (GComplex.cone f).V :=
   ((-K ∘ₗ LinearMap.fst k A.V B.V) + (s.f ∘ₗ LinearMap.snd k A.V B.V)).prod 0
 
-private theorem splitConeContraction_spec {A B : GComplex k} (f : GComplex.Hom A B)
+/-- The split cone homotopy contracts the identity. -/
+theorem splitConeContraction_spec {A B : GComplex k} (f : GComplex.Hom A B)
     (s : GComplex.Hom B A) (K : A.V →ₗ[k] A.V)
     (hs : ∀ b, f.f (s.f b) = b) (hK : ∀ a, f.f (K a) = 0)
     (h : ∀ a, A.d (K a) + K (A.d a) = a - s.f (f.f a))
@@ -59,7 +61,8 @@ private theorem yonedaAug_K (M : D.RightModule) (a : D.Obj)
     (congrArg (yonedaAug M a).f (yonedaK_incl M a s z)).trans
       (yonedaAug_incl_succ M a s _)) x
 
-private theorem coyonedaAug_K (L : D.LeftModule) (a : D.Obj)
+/-- Evaluation kills the identity insertion, which has positive bar length. -/
+theorem coyonedaAug_K (L : D.LeftModule) (a : D.Obj)
     (x : (barTensor (D.coyoneda a) L).V) :
     (coyonedaAug L a).f (coyonedaK L a x) = 0 := by
   change ((coyonedaAug L a).f ∘ₗ coyonedaK L a) x = (0 : _ →ₗ[k] _) x
